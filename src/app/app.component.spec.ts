@@ -16,6 +16,8 @@ import { AlertsComponent } from './components/alerts/alerts.component';
 import { SettingsComponent } from './components/settings/settings.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { BottomNavComponent } from './components/bottom-nav/bottom-nav.component';
+import { CountUpDirective } from './core/count-up.directive';
+import { SplitTextDirective } from './core/split-text.directive';
 import { TranslatePipe } from './core/translate.pipe';
 
 describe('AppComponent', () => {
@@ -36,7 +38,9 @@ describe('AppComponent', () => {
       SettingsComponent,
       LogoComponent,
       BottomNavComponent,
-      TranslatePipe
+      TranslatePipe,
+      CountUpDirective,
+      SplitTextDirective
     ]
   }));
 

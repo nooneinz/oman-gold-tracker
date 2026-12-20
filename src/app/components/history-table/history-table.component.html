@@ -1,7 +1,7 @@
 <section id="history" class="mx-auto grid max-w-[75rem] gap-4 px-5 pt-6 sm:px-8 md:grid-cols-[1fr_15rem]" dir="ltr" aria-labelledby="history-title">
   <div class="soft-card overflow-hidden p-5 sm:p-6" dir="rtl">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 id="history-title" class="text-[0.875rem] font-semibold text-ink">سجل الأسعار</h2>
+      <h2 id="history-title" appSplitText class="text-[0.875rem] font-semibold text-ink">سجل الأسعار</h2>
       <div class="flex flex-wrap items-center gap-2">
         <select class="field !w-auto !py-1.5 !text-[0.6875rem]" [(ngModel)]="days" (ngModelChange)="resetPage()" aria-label="الفترة الزمنية">
           <option *ngFor="let p of periods" [ngValue]="p.days">{{ p.label }}</option>

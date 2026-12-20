@@ -7,7 +7,7 @@
 | **Gold Price API** | ASP.NET Core Web API (.NET 10) + Swagger | [`GoldPriceApi/`](GoldPriceApi) | `http://localhost:5000` |
 | **واجهة المستخدم** | Angular 16 + Tailwind CSS | [`src/`](src) | `http://localhost:4200` |
 
-كل الأسعار المعروضة في الواجهة تأتي من الـ API عبر `HttpClient`، ولا توجد أي أرقام أسعار ثابتة داخل كود Angular. بيانات الأسعار نفسها تجريبية ومخزّنة في قائمة داخل الخادم (بدون قاعدة بيانات).
+كل الأسعار المعروضة في الواجهة تأتي من الـ API عبر `HttpClient`، ولا توجد أي أرقام أسعار ثابتة داخل كود Angular. يجلب الخادم سعر أونصة الذهب بالدولار من `https://api.gold-api.com/price/XAU`، ويحوّله إلى الريال العُماني للجرام، مع تخزين النتيجة مؤقتًا لخمس دقائق وأسعار احتياطية عند تعذّر الاتصال بالمزوّد.
 
 ---
 
@@ -63,12 +63,13 @@ GET /api/goldprices
 ```
 ```json
 [
-  { "karat": 24, "pricePerGram": 53.840, "currency": "OMR" },
-  { "karat": 22, "pricePerGram": 49.310, "currency": "OMR" },
-  { "karat": 21, "pricePerGram": 47.100, "currency": "OMR" },
-  { "karat": 18, "pricePerGram": 40.380, "currency": "OMR" }
+  { "karat": 24, "pricePerGram": 43.752, "currency": "OMR" },
+  { "karat": 22, "pricePerGram": 40.106, "currency": "OMR" },
+  { "karat": 21, "pricePerGram": 38.283, "currency": "OMR" },
+  { "karat": 18, "pricePerGram": 32.814, "currency": "OMR" }
 ]
 ```
+> الأرقام أعلاه مثال توضيحي؛ السعر الفعلي يتغير حسب المزوّد ووقت الطلب.
 
 ```http
 GET /api/goldprices/22
@@ -118,7 +119,9 @@ oman-gold-tracker/
 │   ├── Models/
 │   │   └── GoldPrice.cs             ← GoldPrice و HistoricalGoldPrice
 │   ├── Services/
-│   │   └── GoldPriceService.cs      ← قائمة الأسعار داخل الذاكرة + منطق البحث
+│   │   ├── GoldPriceService.cs      ← تحويل السعر والتخزين المؤقت والأسعار الاحتياطية
+│   │   ├── IGoldPriceProvider.cs    ← واجهة مصدر الأسعار
+│   │   └── GoldApiPriceProvider.cs  ← جلب سعر أونصة الذهب من Gold API
 │   ├── Program.cs                   ← الإعداد: Controllers, Swagger, CORS, DI
 │   └── GoldPriceApi.csproj
 ├── src/                             ← مشروع Angular
@@ -139,7 +142,8 @@ oman-gold-tracker/
 ### كيف يعمل الـ API (باختصار)
 
 - **`GoldPrice`** (نموذج): `Karat` و`PricePerGram` و`Currency`.
-- **`GoldPriceService`**: يحتفظ بالأسعار في `List<GoldPrice>` ويوفّر `GetAllPrices()` و`GetPriceByKarat(int)` و`GetHistory()`. مسجَّل كـ `Singleton` في حاوية الاعتماديات (Dependency Injection) ويُحقن في الـ Controller عبر الـ constructor.
+- **`GoldApiPriceProvider`**: يجلب سعر أونصة الذهب بالدولار من Gold API، بينما تعزل واجهة `IGoldPriceProvider` الخدمة عن مصدر البيانات.
+- **`GoldPriceService`**: يحوّل سعر الأونصة إلى سعر الجرام بالريال العُماني لكل عيار، ويخزّن النتيجة خمس دقائق. عند فشل المزوّد يسجّل تحذيرًا ويستخدم الأسعار الاحتياطية القديمة. مسجَّل كـ `Singleton` ويُحقن في الـ Controller.
 - **`GoldPricesController`**: يستقبل الطلبات ويُرجع `Ok(...)` عند وجود البيانات و`NotFound()` عند عدم وجود العيار.
 - **`GetHistory()`**: يولّد 30 يومًا تجريبيًا بتقلب بسيط حول السعر الأساسي (دالة جيب) — بيانات للعرض فقط.
 
@@ -263,10 +267,36 @@ npm test -- --watch=false --browsers=ChromeHeadless # اختبارات Angular (
 
 ---
 
-> ملاحظة: الأسعار تجريبية للعرض فقط وليست أسعارًا حيّة من السوق.
+> ملاحظة: الأسعار الحية مصدرها Gold API وقد تتأخر أو تتعذر؛ عندها يعيد الخادم أسعارًا احتياطية تجريبية. الأسعار للعرض فقط وليست مرجعًا للشراء أو البيع.
 
 ## 8. مصادر الصور
 
 كل الصور محفوظة محليًا في `src/assets/images/` ولا تُحمَّل من الإنترنت أثناء التشغيل. مصدرها مواقع الصور المجانية (Unsplash وPexels) وتُستخدم وفق رخصها المجانية:
 - `gold-swirl.jpg` و`gold-molten.jpg`: Unsplash (ذهب سائل ومصهور)
 - `gold-ripples.jpg` و`gold-bars.jpg`: Pexels (تموجات ذهبية وسبائك ذهب)
+
+## إمكانية الوصول · Accessibility
+
+الزر الأزرق العائم (أو `Alt + A`) يفتح أدوات: القارئ الصوتي، تكبير النص (100–200%)، المسافات بين الحروف والأسطر، التباين (عالٍ/ليلي/عكس)، فلاتر عمى الألوان، وأوضاع الصرع وعسر القراءة والتركيز. الاختصارات: `Alt+R` قراءة، `Alt+C` تباين، `Alt +/-` حجم النص، `Alt+0` إعادة ضبط.
+الكود: `src/assets/a11y/widget.js` (واجهة معزولة بـ Shadow DOM) و`src/app/core/accessibility.service.ts` (ربط خيار «ليلي» بثيم التطبيق).
+
+A floating button (or `Alt + A`) opens a voice reader, text sizing, spacing, contrast modes, colour-blindness filters and epilepsy / dyslexia / focus profiles. Code: `src/assets/a11y/widget.js` and `src/app/core/accessibility.service.ts`.
+
+## Security
+
+Applied to the ASP.NET Core API (`GoldPriceApi`) and the Angular client:
+
+| Area | Implementation |
+|---|---|
+| HTTPS | `UseHttpsRedirection()` + `UseHsts()` outside Development |
+| Input validation | FluentValidation (`KaratRequest` + `KaratRequestValidator`); invalid input returns 400 ProblemDetails |
+| Injection / XSS | No database or raw SQL; Angular templates use interpolation only (no `innerHTML`); CSP meta tag in `index.html`, strict CSP header on the API |
+| CORS | Allow-list from `Cors:AllowedOrigins` (GET only), never `AllowAnyOrigin` |
+| Rate limiting | `[EnableRateLimiting("api")]` 30 req/min per IP plus a global limiter; the next request returns 429 |
+| Logging / errors | 401/403/429 logged without bodies or tokens; `UseExceptionHandler` returns a generic body with `traceId` |
+| Secrets | Provider key read from `GoldApi:ApiKey` via `dotnet user-secrets` (dev) or `GoldApi__ApiKey` env var (server); none in Git |
+| Dependencies | `dotnet list package --vulnerable` reports none; run periodically |
+
+Not applicable: the app is a public, read-only price API with no user accounts or database, so password hashing (BCrypt), JWT, role/ownership checks, cookies and CSRF do not apply. If accounts are added later, use BCrypt.Net, short-lived JWTs and `[Authorize(Roles = "Admin")]`.
+
+Set a key in development: `dotnet user-secrets set "GoldApi:ApiKey" "<key>" --project GoldPriceApi`

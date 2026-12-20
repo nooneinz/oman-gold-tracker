@@ -17,6 +17,8 @@ import { FooterComponent } from './components/footer/footer.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { BottomNavComponent } from './components/bottom-nav/bottom-nav.component';
 import { TranslatePipe } from './core/translate.pipe';
+import { CountUpDirective } from './core/count-up.directive';
+import { SplitTextDirective } from './core/split-text.directive';
 
 @NgModule({
   declarations: [
@@ -34,7 +36,9 @@ import { TranslatePipe } from './core/translate.pipe';
     FooterComponent,
     LogoComponent,
     BottomNavComponent,
-    TranslatePipe
+    TranslatePipe,
+    CountUpDirective,
+    SplitTextDirective
   ],
   imports: [
     BrowserModule,

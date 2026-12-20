@@ -4,7 +4,7 @@
     style="background: var(--promo-bg)">
     <div class="promo-liquid absolute inset-0" aria-hidden="true"></div>
     <div class="relative z-10 ml-auto w-[56%] p-8 text-right sm:w-[52%]" dir="rtl">
-      <h2 class="text-[1.15rem] font-semibold text-white">احسب قيمة ذهبك</h2>
+      <h2 appSplitText class="text-[1.15rem] font-semibold text-white">احسب قيمة ذهبك</h2>
       <p class="mt-2 text-[0.6875rem] leading-6 text-white/70">أدخل العيار والوزن واحصل على القيمة التقديرية بالريال العُماني.</p>
       <button type="button" (click)="focusForm()"
         class="mt-5 rounded-xl px-6 py-2.5 text-[0.75rem] font-semibold text-white transition hover:brightness-110" style="background: #C9A074">
@@ -51,8 +51,8 @@
     <div class="mt-4 rounded-xl border border-line bg-field px-4 py-3.5" aria-live="polite">
       <p class="text-[0.625rem] text-muted">{{ mode === 'weight' ? 'القيمة التقديرية' : 'الوزن التقديري' }}</p>
       <p class="num mt-1 text-right text-[1.35rem] font-medium text-ink">
-        <ng-container *ngIf="mode === 'weight'"><span class="text-muted">OMR</span> {{ (result ?? 0) | number:'1.3-3' }}</ng-container>
-        <ng-container *ngIf="mode === 'amount'">{{ (result ?? 0) | number:'1.3-3' }} <span class="text-muted">{{ unit === 'oz' ? 'oz' : 'g' }}</span></ng-container>
+        <ng-container *ngIf="mode === 'weight'"><span class="text-muted">OMR</span> <span [appCountUp]="result ?? 0" [decimals]="3" [duration]="600"></span></ng-container>
+        <ng-container *ngIf="mode === 'amount'"><span [appCountUp]="result ?? 0" [decimals]="3" [duration]="600"></span> <span class="text-muted">{{ unit === 'oz' ? 'oz' : 'g' }}</span></ng-container>
       </p>
       <p *ngIf="hasError" class="mt-1 text-[0.6875rem] text-[var(--down)]" role="alert">تعذر جلب الأسعار من واجهة API.</p>
     </div>

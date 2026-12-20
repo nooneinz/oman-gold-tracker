@@ -5,6 +5,7 @@
   <title>GoldOMR | قيمة الذهب، بوضوح</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://localhost:5001 ws://localhost:4200; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#FAF5F0">
   <meta name="description" content="منصة متابعة أسعار الذهب في سلطنة عُمان، احسب قيمة الذهب، استكشف الاتجاهات، وفعّل تنبيهات الأسعار.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
@@ -14,5 +15,8 @@
 </head>
 <body>
   <app-root></app-root>
+  <!-- Accessibility widget: voice reader, text size, contrast, colour-blind filters, smart profiles -->
+  <script src="assets/a11y/config.js"></script>
+  <script src="assets/a11y/widget.js" defer></script>
 </body>
 </html>

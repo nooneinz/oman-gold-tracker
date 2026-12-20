@@ -1,3 +1,5 @@
+import { CountUpDirective } from '../../core/count-up.directive';
+import { SplitTextDirective } from '../../core/split-text.directive';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HistoryTableComponent } from './history-table.component';
@@ -9,7 +11,7 @@ describe('HistoryTableComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [HistoryTableComponent],
+      declarations: [HistoryTableComponent, CountUpDirective, SplitTextDirective],
       imports: [HttpClientTestingModule, FormsModule]
     });
     fixture = TestBed.createComponent(HistoryTableComponent);

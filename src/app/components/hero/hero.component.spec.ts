@@ -1,3 +1,5 @@
+import { CountUpDirective } from '../../core/count-up.directive';
+import { SplitTextDirective } from '../../core/split-text.directive';
 import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -10,7 +12,7 @@ describe('HeroComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [CommonModule],
-      declarations: [HeroComponent]
+      declarations: [HeroComponent, CountUpDirective, SplitTextDirective]
     });
     fixture = TestBed.createComponent(HeroComponent);
     component = fixture.componentInstance;
