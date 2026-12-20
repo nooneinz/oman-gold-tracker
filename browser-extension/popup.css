@@ -1,0 +1,23 @@
+:root { --bg:#0c0a07; --card:#16130e; --ink:#f6f0e2; --mut:#a79d8a; --line:rgba(222,184,105,.2); --gold:#E8C48A; --fs:16px; }
+@media (prefers-color-scheme: light) { :root { --bg:#faf6ef; --card:#fff; --ink:#1d1a14; --mut:#6b6455; --line:rgba(150,110,40,.25); --gold:#8a5a12; } }
+* { box-sizing: border-box; }
+body { margin: 0; width: 320px; background: var(--bg); color: var(--ink); font: var(--fs)/1.5 system-ui, "Segoe UI", Tahoma, sans-serif; }
+main { padding: 14px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+h1 { margin: 0; font: 700 1.4em Georgia, serif; direction: ltr; }
+.g { color: var(--gold); } .o { font-size: .6em; letter-spacing: .2em; margin-inline-start: .4em; padding-inline-start: .4em; border-inline-start: 1px solid var(--gold); }
+.tools { display: flex; gap: 6px; }
+button, .btn { font: inherit; font-size: .85em; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:hover, .btn:hover { border-color: var(--gold); }
+:focus-visible { outline: 3px solid #ff9f1c; outline-offset: 2px; }
+.sub { color: var(--mut); font-size: .8em; margin: 10px 0; }
+.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.list li { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 14px; }
+.list li + li { border-top: 1px solid var(--line); }
+.k { font-weight: 600; }
+.p { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold); direction: ltr; }
+.p small { color: var(--mut); font-weight: 500; font-size: .7em; }
+.status { min-height: 1.4em; color: var(--mut); font-size: .78em; margin: 8px 0 0; }
+.actions { display: flex; gap: 8px; margin-top: 8px; }
+.actions .btn { flex: 1; }
+.primary { background: linear-gradient(145deg, #f1d9a8, #d6b266); color: #1b140c; border-color: transparent; }

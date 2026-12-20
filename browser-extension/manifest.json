@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "GoldOMR — أسعار الذهب في عُمان",
+  "short_name": "GoldOMR",
+  "version": "1.0.0",
+  "description": "Live gold prices in Omani rials from your toolbar, with a voice reader and text size. أسعار الذهب بالريال العُماني من شريط المتصفح.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GoldOMR",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
+  },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://oman-gold-tracker.vercel.app/*"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+G" },
+      "description": "Open GoldOMR prices"
+    }
+  }
+}

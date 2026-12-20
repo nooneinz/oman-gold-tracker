@@ -368,4 +368,7 @@ export const TRANSLATIONS: Record<string, [string, string]> = {
   'a.privacy.note': ['لا نجمع بياناتك ولا نطلب حساباً. تفضيلاتك تُحفظ على جهازك فقط.', 'We collect no data and need no account. Your preferences are stored on your device only.'],
   'a.clear': ['مسح إعداداتي المحفوظة', 'Clear my saved settings'],
   'a.clear.done': ['تم مسح الإعدادات المحفوظة', 'Saved settings cleared'],
+  'a.theme.dark': ['داكن', 'Dark'],
+  'a.theme.light': ['فاتح', 'Light'],
+  'a.theme.auto': ['تلقائي', 'Auto'],
 };

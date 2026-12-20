@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoldOMR</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="app" aria-labelledby="title">
+    <header>
+      <h1 id="title"><span class="g">Gold</span><span class="o">OMR</span></h1>
+      <div class="tools" role="toolbar" aria-label="tools">
+        <button id="smaller" type="button" aria-label="A−">A−</button>
+        <button id="bigger" type="button" aria-label="A+">A+</button>
+        <button id="lang" type="button">EN</button>
+      </div>
+    </header>
+
+    <p id="sub" class="sub"></p>
+    <ul id="list" class="list" aria-live="polite"></ul>
+    <p id="status" class="status" role="status"></p>
+
+    <div class="actions">
+      <button id="read" type="button" class="btn"></button>
+      <a id="open" class="btn primary" href="https://oman-gold-tracker.vercel.app" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

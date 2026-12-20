@@ -316,6 +316,10 @@ vercel deploy --prod
 
 Settings → Accessibility (or `Alt + A`) is a full-page settings area: tap-to-read reader mode (never reads on its own, with selection, right-click and an auto-stop timer), text size 100–200%, spacing and dyslexia font, contrast modes, colour-blindness filters, keyboard and touch shortcuts. Code: `src/app/features/accessibility/`.
 
+### إضافة المتصفح · Browser extension
+
+المجلد `browser-extension/` (Chrome / Edge، Manifest V3): أسعار الذهب الحية من نفس الـAPI، شارة بسعر عيار 24 على الأيقونة، قارئ صوتي، حجم النص، وعربي/إنجليزي. الاختصار `Alt+Shift+G`. التثبيت: `chrome://extensions` ← وضع المطوّر ← «تحميل غير مضغوط» ← اختيار المجلد. التفاصيل في `browser-extension/README.md`.
+
 ### بنية الكود · Code structure (maintainability)
 
 ```

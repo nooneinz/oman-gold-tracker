@@ -16,15 +16,18 @@
 
         <!-- ============ root ============ -->
         <ng-container *ngSwitchCase="'root'">
-          <app-setting-group [title]="'a.appearance' | tr">
-            <app-setting-choice [label]="'a.appearance' | tr" [options]="appearanceOptions(trFn)" [value]="v.theme" (valueChange)="setTheme($event)"></app-setting-choice>
-          </app-setting-group>
           <app-setting-group>
             <app-setting-nav icon="person" [title]="'a.root.a11y' | tr" [subtitle]="'a.root.a11y.d' | tr" (activated)="go('a11y')"></app-setting-nav>
+            <app-setting-nav icon="palette" [title]="'a.appearance' | tr" [value]="('a.theme.' + v.theme) | tr" (activated)="go('appearance')"></app-setting-nav>
             <app-setting-nav icon="globe" [title]="'a.root.lang' | tr" [value]="v.lang === 'ar' ? 'العربية' : 'English'" (activated)="go('language')"></app-setting-nav>
-          </app-setting-group>
-          <app-setting-group>
             <app-setting-nav icon="info" [title]="'a.about' | tr" [subtitle]="'a.about.d' | tr" (activated)="go('about')"></app-setting-nav>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ appearance ============ -->
+        <ng-container *ngSwitchCase="'appearance'">
+          <app-setting-group>
+            <app-setting-choice [label]="'a.appearance' | tr" [options]="appearanceOptions(trFn)" [value]="v.theme" (valueChange)="setTheme($event)"></app-setting-choice>
           </app-setting-group>
         </ng-container>
 
