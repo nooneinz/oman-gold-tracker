@@ -46,11 +46,14 @@
   display: flex; justify-content: center; gap: .22em;
   margin: 0; text-align: center; white-space: nowrap;
   font-size: clamp(4rem, 11.5vw, 11rem); font-weight: 700; line-height: 1.15;
-  background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,.55));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
   user-select: none;
 }
-.hx-word-line { display: inline-block; }
+/* the gradient lives on each word, with room below so Arabic dots (ب، ة) are not clipped */
+.hx-word-line {
+  display: inline-block; padding: .06em .04em .28em; margin-bottom: -.22em;
+  background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,.55));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 
 :host-context(html[lang="en"]) .hx-word { font-size: clamp(3.4rem, 10vw, 9.5rem); gap: .3em; }
 
