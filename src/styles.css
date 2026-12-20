@@ -48,11 +48,14 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+:root { --font-ui: 'Alexandria', 'Manrope', Tahoma, sans-serif; }
+html[lang="en"] { --font-ui: 'Manrope', 'Alexandria', system-ui, sans-serif; }
+
 body {
   margin: 0;
   background-color: var(--page);
   color: var(--ink);
-  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  font-family: var(--font-ui);
   transition: background-color .25s ease, color .25s ease;
 }
 
@@ -204,7 +207,7 @@ html[data-a11y-calm] .st-ready .st-w, html[data-a11y-calm] .st-ready .st-c { opa
 
 /* ---------- luxury layer: serif display type, gold hairlines, glow ---------- */
 h1, h2 {
-  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; /* one family across the site */
+  font-family: var(--font-ui); /* one family per language across the site */
   font-weight: 600;
   letter-spacing: 0; /* never track Arabic */
 }
@@ -303,17 +306,3 @@ html:not(.dark) .skel { background: rgba(60,40,10,.08); }
   .rv { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .skel::after { animation: none; }
 }
-
-/* ---------- soft shimmer over the whole page, every 5 seconds ---------- */
-.page-sheen { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
-.page-sheen::before {
-  content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%;
-  background: linear-gradient(100deg, transparent 0%, rgba(255,226,160,.035) 35%, rgba(255,240,200,.08) 50%, rgba(255,226,160,.035) 65%, transparent 100%);
-  transform: skewX(-12deg); filter: blur(12px);
-  animation: page-sheen 5s ease-in-out infinite;
-}
-[dir="rtl"] .page-sheen::before { animation-name: page-sheen-rtl; }
-@keyframes page-sheen { 0% { left: -60%; } 45%, 100% { left: 120%; } }
-@keyframes page-sheen-rtl { 0% { left: 120%; } 45%, 100% { left: -60%; } }
-html:not(.dark) .page-sheen::before { background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.12) 35%, rgba(255,255,255,.28) 50%, rgba(255,255,255,.12) 65%, transparent 100%); }
-@media (prefers-reduced-motion: reduce) { .page-sheen { display: none; } }

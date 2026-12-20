@@ -45,7 +45,7 @@
   position: absolute; inset-inline: 0; top: 0;
   display: flex; justify-content: center; gap: .22em;
   margin: 0; text-align: center; white-space: nowrap;
-  font-size: clamp(4.5rem, 14.5vw, 13.5rem); font-weight: 700; line-height: 1.05;
+  font-size: clamp(4rem, 11.5vw, 11rem); font-weight: 700; line-height: 1.15;
   background: linear-gradient(180deg, #fff 30%, rgba(255,255,255,.55));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   user-select: none;
@@ -136,7 +136,7 @@
 /* ---------- mobile: stack word, coin, specs ---------- */
 @media (max-width: 767px) {
   .hx-stage { display: flex; flex-direction: column; align-items: center; min-height: 0; padding-top: 1.5rem; }
-  .hx-word { position: static; flex-direction: column; gap: 0; font-size: 27vw; line-height: .98; }
+  .hx-word { position: static; flex-direction: column; gap: 0; font-size: 21vw; line-height: 1.12; }
   :host-context(html[lang="en"]) .hx-word { font-size: 16vw; line-height: 1.05; }
   .hx-coin-wrap { --size: 50vw; position: relative; left: auto; top: auto; transform: none; margin-top: -14vw; }
   .hx-specs { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.5rem; width: 100%; margin-top: 1.75rem; }
