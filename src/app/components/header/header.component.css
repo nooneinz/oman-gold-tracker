@@ -1,10 +1,14 @@
 .logo-btn {
-  display: grid; place-items: center; border-radius: 50%;
+  display: flex; align-items: center; gap: .8rem; border-radius: 999px;
   filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(232,196,138,.25));
   transition: transform .5s cubic-bezier(.34,1.56,.64,1), filter .3s;
 }
-.logo-btn:hover { transform: rotate(-14deg) scale(1.06); filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(232,196,138,.5)); }
-.logo-btn[aria-expanded="true"] { transform: rotateY(180deg); }
+.logo-btn app-logo { display: block; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.logo-btn:hover app-logo { transform: rotate(-14deg) scale(1.06); }
+.logo-btn:hover { filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(232,196,138,.5)); }
+.logo-btn[aria-expanded="true"] app-logo { transform: rotateY(180deg); }
+.wm-head .wm-gold { font-size: 1.7rem; }
+.wm-head .wm-omr { font-size: .66rem; }
 .logo-btn:focus-visible, .close-btn:focus-visible, .menu-links a:focus-visible, .seg button:focus-visible, .a11y-row:focus-visible { outline: 2px solid #E8C48A; outline-offset: 3px; }
 
 /* laptop: a small dropdown card under the coin */

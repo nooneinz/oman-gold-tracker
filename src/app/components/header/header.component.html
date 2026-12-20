@@ -1,10 +1,11 @@
 <header class="absolute inset-x-0 top-0 z-30 text-white">
-  <div class="mx-auto flex h-[4.5rem] max-w-[75rem] items-center justify-between px-5 sm:px-8" dir="ltr">
+  <div class="mx-auto grid h-[4.5rem] max-w-[75rem] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8" dir="ltr">
     <!-- the coin logo is the menu button: sections + language + accessibility -->
-    <div class="relative flex w-12 md:w-28">
+    <div class="relative flex justify-self-start">
       <button type="button" class="logo-btn" (click)="toggle($event)" [attr.aria-expanded]="open" aria-controls="site-menu"
         [attr.aria-label]="'x.menu' | tr">
         <app-logo [size]="21"></app-logo>
+        <span class="wordmark wm-head" aria-hidden="true"><span class="wm-gold">Gold</span><span class="wm-omr">OMR</span></span>
       </button>
 
       <div *ngIf="open" id="site-menu" class="site-menu" role="dialog" [attr.aria-label]="'x.menu' | tr" [attr.dir]="'dir' | tr" (click)="$event.stopPropagation()">
@@ -53,7 +54,7 @@
         class="transition hover:text-[#E8C48A]" [class.text-white]="first" [class.font-semibold]="first">{{ l.key | tr }}</a>
     </nav>
 
-    <span class="w-12 md:w-28" aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
   </div>
 </header>
 

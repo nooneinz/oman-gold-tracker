@@ -141,7 +141,7 @@
   .hx-stage { display: flex; flex-direction: column; align-items: center; min-height: 0; padding-top: 1.5rem; }
   .hx-word { position: static; flex-direction: column; gap: 0; font-size: 21vw; line-height: 1.12; }
   :host-context(html[lang="en"]) .hx-word { font-size: 16vw; line-height: 1.05; }
-  .hx-coin-wrap { --size: 50vw; position: relative; left: auto; top: auto; transform: none; margin-top: -14vw; }
+  .hx-coin-wrap { --size: 50vw; position: relative; left: auto; top: auto; transform: none; margin-top: 1.25rem; }
   .hx-specs { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.5rem; width: 100%; margin-top: 1.75rem; }
   .hx-spec { position: static; }
 }
