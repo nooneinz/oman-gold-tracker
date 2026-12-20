@@ -52,11 +52,11 @@ export const COLOR_MATRICES: Record<Exclude<ColorFilter, 'none'>, string> = {
 };
 
 /** Pages of the settings area (Apple-style: a root list, then one page per topic). */
-export type SettingsView = 'root' | 'a11y' | 'language' | 'text' | 'colors' | 'voice' | 'motion' | 'shortcuts';
+export type SettingsView = 'root' | 'a11y' | 'language' | 'text' | 'colors' | 'voice' | 'motion' | 'shortcuts' | 'about';
 
 export const VIEW_TITLES: Record<SettingsView, string> = {
   root: 'a.settings', a11y: 'a.root.a11y', language: 'a.root.lang', text: 'a.text',
-  colors: 'a.colors', voice: 'a.voice', motion: 'a.motion', shortcuts: 'a.shortcuts'
+  colors: 'a.colors', voice: 'a.voice', motion: 'a.motion', shortcuts: 'a.shortcuts', about: 'a.about'
 };
 
 export interface ShortcutRow { keys: string; labelKey: string; }

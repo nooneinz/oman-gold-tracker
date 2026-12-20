@@ -316,6 +316,29 @@ vercel deploy --prod
 
 Settings → Accessibility (or `Alt + A`) is a full-page settings area: tap-to-read reader mode (never reads on its own, with selection, right-click and an auto-stop timer), text size 100–200%, spacing and dyslexia font, contrast modes, colour-blindness filters, keyboard and touch shortcuts. Code: `src/app/features/accessibility/`.
 
+### بنية الكود · Code structure (maintainability)
+
+```
+src/app/
+  core/                 خدمات عامة: اللغة، الثيم، الترجمة، الأسعار
+  shared/               SharedModule (TranslatePipe)
+  components/           أقسام الصفحة (header, hero, price-cards, calculator, chart, history-table, footer)
+  features/accessibility/
+    a11y.models.ts      الأنواع والقيم الافتراضية والاختصارات (مصدر واحد)
+    a11y-state.service  كل التفضيلات + تطبيقها على الصفحة + الحفظ
+    a11y-speech.service النطق فقط (الأصوات، التقسيم، الإيقاف)
+    a11y-reader.service وضع القارئ (نقر، تحديد، كليك يمين، مؤقّت)
+    a11y-shortcuts.service  اختصارات لوحة المفاتيح
+    a11y-ui.service     تنقل صفحات الإعدادات + رسائل الحالة
+    ui/                 مكوّنات صغيرة قابلة لإعادة الاستخدام (switch, stepper, choice, slider, select, nav, group, icon)
+    settings-page/      صفحة الإعدادات (تربط الخدمات بالمكوّنات فقط)
+    shell/              شريط القارئ، زر «اقرأ»، قائمة كليك يمين، الإرشادات
+```
+
+- مسؤولية واحدة لكل خدمة؛ المكوّنات لا تحتوي منطقاً، والنصوص كلها في `core/translations.ts` (عربي/إنجليزي).
+- إضافة إعداد جديد: حقل في `A11yState`، ثم صف من مكوّنات `ui/` في صفحة الإعدادات، ثم مفاتيح الترجمة.
+- الاختبارات: `ng test` (خدمات الحالة والثيم والتنقل وصفحة الإعدادات وشريط القارئ).
+
 ## Security
 
 Applied to the ASP.NET Core API (`GoldPriceApi`) and the Angular client:

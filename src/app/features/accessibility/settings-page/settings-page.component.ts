@@ -11,7 +11,7 @@ import {
 import { ChoiceOption } from '../ui/setting-choice.component';
 import { SelectOption } from '../ui/setting-select.component';
 import { I18nService, Lang } from '../../../core/i18n.service';
-import { ThemeMode, ThemeService } from '../../../core/theme.service';
+import { ThemePreference, ThemeService } from '../../../core/theme.service';
 
 /**
  * The full-page settings area (Apple-style): a root list, then one page per topic.
@@ -33,7 +33,7 @@ export class SettingsPageComponent {
   readonly title$ = this.view$.pipe(map(v => VIEW_TITLES[v]));
   readonly state$ = this.state.state$;
   readonly lang$ = this.i18n.lang$;
-  readonly theme$ = this.theme.theme$;
+  readonly theme$ = this.theme.preference$;
   readonly status$ = this.speech.status$;
   /** Everything the voice page needs, in one stream so the template subscribes once. */
   readonly voiceOptions$ = combineLatest([this.speech.voicesChanged$, this.i18n.lang$]).pipe(
@@ -46,6 +46,8 @@ export class SettingsPageComponent {
   readonly sizeMax = SIZE_MAX;
   readonly levelMax = LEVEL_MAX;
   readonly speechSupported = this.speech.supported;
+  readonly version = '1.0';
+  readonly repoUrl = 'https://github.com/nooneinz/oman-gold-tracker';
 
   constructor(
     private readonly ui: A11yUiService,
@@ -60,8 +62,12 @@ export class SettingsPageComponent {
   }
 
   // ---- option lists (labels come from translations at render time) ----
-  appearanceOptions(t: (k: string) => string): Array<ChoiceOption<ThemeMode>> {
-    return [{ value: 'dark', label: t('a.dark') }, { value: 'light', label: t('a.light') }];
+  appearanceOptions(t: (k: string) => string): Array<ChoiceOption<ThemePreference>> {
+    return [
+      { value: 'dark', label: t('a.dark') },
+      { value: 'light', label: t('a.light') },
+      { value: 'auto', label: t('a.auto.theme') }
+    ];
   }
 
   contrastOptions(t: (k: string) => string): Array<ChoiceOption<Contrast>> {
@@ -96,7 +102,7 @@ export class SettingsPageComponent {
   close(): void { this.ui.close(); }
   patch(change: Partial<A11yState>): void { this.state.patch(change); }
   step(key: 'size' | 'letter' | 'line', direction: 1 | -1): void { this.state.step(key, direction); }
-  setTheme(mode: ThemeMode): void { this.theme.set(mode); }
+  setTheme(mode: ThemePreference): void { this.theme.set(mode); }
   setLang(lang: Lang): void { this.i18n.set(lang); }
   setReader(on: boolean): void { this.reader.setOn(on, false); }
 
@@ -104,6 +110,16 @@ export class SettingsPageComponent {
   readWholePage(): void {
     this.ui.close();
     setTimeout(() => this.reader.readPage(), 150);
+  }
+
+  /** Forget every saved preference on this device (accessibility, theme, language) and start fresh. */
+  clearSaved(t: (k: string) => string): void {
+    this.speech.stop();
+    this.state.reset();
+    this.theme.set('dark');
+    this.i18n.set('ar');
+    ['gold-a11y', 'gold-theme', 'gold-lang'].forEach(k => { try { localStorage.removeItem(k); } catch { /* ignore */ } });
+    this.ui.say(t('a.clear.done'));
   }
 
   testVoice(t: (k: string) => string): void {

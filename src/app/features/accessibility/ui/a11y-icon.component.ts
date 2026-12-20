@@ -27,7 +27,8 @@ const ICONS: Record<string, IconDef> = {
   check: { paths: ['m5 12.5 4.5 4.5L19 7.5'] },
   play: { paths: ['M7 4.5v15l12-7.5z'] },
   pause: { paths: ['M8 5v14M16 5v14'] },
-  stop: { paths: ['M6 6h12v12H6z'] }
+  stop: { paths: ['M6 6h12v12H6z'] },
+  info: { paths: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 11v5', 'M12 8h.01'] }
 };
 
 @Component({

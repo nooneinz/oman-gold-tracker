@@ -16,9 +16,15 @@
 
         <!-- ============ root ============ -->
         <ng-container *ngSwitchCase="'root'">
+          <app-setting-group [title]="'a.appearance' | tr">
+            <app-setting-choice [label]="'a.appearance' | tr" [options]="appearanceOptions(trFn)" [value]="v.theme" (valueChange)="setTheme($event)"></app-setting-choice>
+          </app-setting-group>
           <app-setting-group>
             <app-setting-nav icon="person" [title]="'a.root.a11y' | tr" [subtitle]="'a.root.a11y.d' | tr" (activated)="go('a11y')"></app-setting-nav>
             <app-setting-nav icon="globe" [title]="'a.root.lang' | tr" [value]="v.lang === 'ar' ? 'العربية' : 'English'" (activated)="go('language')"></app-setting-nav>
+          </app-setting-group>
+          <app-setting-group>
+            <app-setting-nav icon="info" [title]="'a.about' | tr" [subtitle]="'a.about.d' | tr" (activated)="go('about')"></app-setting-nav>
           </app-setting-group>
         </ng-container>
 
@@ -75,9 +81,6 @@
 
         <!-- ============ colours & contrast ============ -->
         <ng-container *ngSwitchCase="'colors'">
-          <app-setting-group [title]="'a.appearance' | tr">
-            <app-setting-choice [label]="'a.appearance' | tr" [options]="appearanceOptions(trFn)" [value]="v.theme" (valueChange)="setTheme($event)"></app-setting-choice>
-          </app-setting-group>
           <app-setting-group [title]="'a.contrast' | tr">
             <app-setting-choice [label]="'a.contrast' | tr" [options]="contrastOptions(trFn)" [value]="v.s?.contrast || 'none'" (valueChange)="patch({ contrast: $event })"></app-setting-choice>
           </app-setting-group>
@@ -115,6 +118,20 @@
           <app-setting-group>
             <app-setting-switch icon="bolt" [title]="'a.calm' | tr" [description]="'a.calm.d' | tr" [checked]="!!v.s?.calm" (checkedChange)="patch({ calm: $event })"></app-setting-switch>
             <app-setting-switch icon="focus" [title]="'a.focus' | tr" [description]="'a.focus.d' | tr" [checked]="!!v.s?.focus" (checkedChange)="patch({ focus: $event })"></app-setting-switch>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ about & help ============ -->
+        <ng-container *ngSwitchCase="'about'">
+          <app-setting-group>
+            <div class="about"><strong>{{ 'a.about.name' | tr }}</strong><p>{{ 'a.about.text' | tr }}</p><span class="ver">{{ 'a.version' | tr }} {{ version }}</span></div>
+          </app-setting-group>
+          <app-setting-group>
+            <a class="lnk" [href]="repoUrl" target="_blank" rel="noopener noreferrer">{{ 'a.source' | tr }}</a>
+            <a class="lnk" [href]="repoUrl + '/issues'" target="_blank" rel="noopener noreferrer">{{ 'a.report' | tr }}</a>
+          </app-setting-group>
+          <app-setting-group [title]="'a.privacy' | tr" [footer]="'a.privacy.note' | tr">
+            <app-setting-nav icon="reset" [title]="'a.clear' | tr" (activated)="clearSaved(trFn)"></app-setting-nav>
           </app-setting-group>
         </ng-container>
 

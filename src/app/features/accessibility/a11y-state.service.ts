@@ -70,11 +70,15 @@ export class A11yStateService {
   }
 
   private installDom(): void {
+    // Reuse existing nodes so a second instance (tests, hot reload) never stacks duplicates.
+    document.getElementById('a11y-style')?.remove();
+    document.getElementById('a11y-filters')?.remove();
     this.styleEl = document.createElement('style');
     this.styleEl.id = 'a11y-style';
     document.head.appendChild(this.styleEl);
 
     const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.id = 'a11y-filters';
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
