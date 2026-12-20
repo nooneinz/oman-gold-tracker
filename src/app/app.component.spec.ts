@@ -61,7 +61,7 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-header')).toBeTruthy();
-    expect(compiled.textContent).toContain('قيمة الذهب');
+    expect(compiled.textContent).toContain('حاسبة');
     expect(compiled.textContent).toContain('سجل الأسعار');
   });
 });

@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../core/translate.pipe';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FooterComponent } from './footer.component';
@@ -9,7 +10,7 @@ describe('FooterComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FooterComponent, LogoComponent]
+      declarations: [TranslatePipe, FooterComponent, LogoComponent]
     });
     fixture = TestBed.createComponent(FooterComponent);
     component = fixture.componentInstance;

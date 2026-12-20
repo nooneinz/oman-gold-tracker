@@ -3,58 +3,58 @@
   <div class="relative isolate flex min-h-[19rem] items-center overflow-hidden rounded-[1.1rem] border border-line"
     style="background: var(--promo-bg)">
     <div class="promo-liquid absolute inset-0" aria-hidden="true"></div>
-    <div class="relative z-10 ml-auto w-[56%] p-8 text-right sm:w-[52%]" dir="rtl">
-      <h2 appSplitText class="text-[1.15rem] font-semibold text-white">احسب قيمة ذهبك</h2>
-      <p class="mt-2 text-[0.6875rem] leading-6 text-white/70">أدخل العيار والوزن واحصل على القيمة التقديرية بالريال العُماني.</p>
+    <div class="relative z-10 ml-auto w-[56%] p-8 text-start sm:w-[52%]" [attr.dir]="'dir' | tr">
+      <h2 appSplitText class="text-[1.15rem] font-semibold text-white">{{ 'x.calc.promoT' | tr }}</h2>
+      <p class="mt-2 text-[0.6875rem] leading-6 text-white/70">{{ 'x.calc.promoD' | tr }}</p>
       <button type="button" (click)="focusForm()"
         class="mt-5 rounded-xl px-6 py-2.5 text-[0.75rem] font-semibold text-white transition hover:brightness-110" style="background: #C9A074">
-        ابدأ الحساب
+        {{ 'x.calc.start' | tr }}
       </button>
     </div>
   </div>
 
   <!-- calculator form -->
-  <div class="soft-card p-5 sm:p-6" dir="rtl">
-    <h3 class="text-[0.875rem] font-semibold text-ink">حاسبة الذهب</h3>
+  <div class="soft-card p-5 sm:p-6" [attr.dir]="'dir' | tr">
+    <h3 class="text-[0.875rem] font-semibold text-ink">{{ 'x.calc.title' | tr }}</h3>
 
     <div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
       <label class="block">
-        <span class="mb-1.5 block text-[0.625rem] text-muted">عيار الذهب</span>
+        <span class="mb-1.5 block text-[0.625rem] text-muted">{{ 'x.calc.karat' | tr }}</span>
         <select class="field" [(ngModel)]="selectedKarat">
-          <option value="18">عيار 18</option>
-          <option value="21">عيار 21</option>
-          <option value="22">عيار 22</option>
-          <option value="24">عيار 24</option>
+          <option value="18">{{ 'x.k18' | tr }}</option>
+          <option value="21">{{ 'x.k21' | tr }}</option>
+          <option value="22">{{ 'x.k22' | tr }}</option>
+          <option value="24">{{ 'x.k24' | tr }}</option>
         </select>
       </label>
       <label class="block">
-        <span class="mb-1.5 block text-[0.625rem] text-muted">{{ mode === 'weight' ? 'الوزن' : 'المبلغ (OMR)' }}</span>
+        <span class="mb-1.5 block text-[0.625rem] text-muted">{{ (mode === 'weight' ? 'x.calc.weight' : 'x.calc.amount') | tr }}</span>
         <input id="calc-value" class="field num" type="number" min="0" step="any" inputmode="decimal" [(ngModel)]="value"
-          [placeholder]="mode === 'weight' ? 'مثال: 10' : 'مثال: 500'" />
+          [placeholder]="(mode === 'weight' ? 'x.calc.egW' : 'x.calc.egA') | tr" />
       </label>
       <label class="block">
-        <span class="mb-1.5 block text-[0.625rem] text-muted">الوحدة</span>
+        <span class="mb-1.5 block text-[0.625rem] text-muted">{{ 'x.calc.unit' | tr }}</span>
         <select class="field" [(ngModel)]="unit">
-          <option value="g">جرام</option>
-          <option value="oz">أونصة</option>
+          <option value="g">{{ 'x.calc.g' | tr }}</option>
+          <option value="oz">{{ 'x.calc.oz' | tr }}</option>
         </select>
       </label>
       <label class="block">
-        <span class="mb-1.5 block text-[0.625rem] text-muted">نوع الحساب</span>
+        <span class="mb-1.5 block text-[0.625rem] text-muted">{{ 'x.calc.mode' | tr }}</span>
         <select class="field" [ngModel]="mode" (ngModelChange)="mode = $event; value = null">
-          <option value="weight">وزن ← قيمة</option>
-          <option value="amount">مبلغ ← وزن</option>
+          <option value="weight">{{ 'x.calc.mW' | tr }}</option>
+          <option value="amount">{{ 'x.calc.mA' | tr }}</option>
         </select>
       </label>
     </div>
 
     <div class="mt-4 rounded-xl border border-line bg-field px-4 py-3.5" aria-live="polite">
-      <p class="text-[0.625rem] text-muted">{{ mode === 'weight' ? 'القيمة التقديرية' : 'الوزن التقديري' }}</p>
-      <p class="num mt-1 text-right text-[1.35rem] font-medium text-ink">
+      <p class="text-[0.625rem] text-muted">{{ (mode === 'weight' ? 'x.calc.estV' : 'x.calc.estW') | tr }}</p>
+      <p class="num mt-1 text-start text-[1.35rem] font-medium text-ink">
         <ng-container *ngIf="mode === 'weight'"><span class="text-muted">OMR</span> <span [appCountUp]="result ?? 0" [decimals]="3" [duration]="600"></span></ng-container>
         <ng-container *ngIf="mode === 'amount'"><span [appCountUp]="result ?? 0" [decimals]="3" [duration]="600"></span> <span class="text-muted">{{ unit === 'oz' ? 'oz' : 'g' }}</span></ng-container>
       </p>
-      <p *ngIf="hasError" class="mt-1 text-[0.6875rem] text-[var(--down)]" role="alert">تعذر جلب الأسعار من واجهة API.</p>
+      <p *ngIf="hasError" class="mt-1 text-[0.6875rem] text-[var(--down)]" role="alert">{{ 'x.calc.err' | tr }}</p>
     </div>
   </div>
 </section>

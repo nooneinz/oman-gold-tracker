@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../core/translate.pipe';
 import { CountUpDirective } from '../../core/count-up.directive';
 import { SplitTextDirective } from '../../core/split-text.directive';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
@@ -11,7 +12,7 @@ describe('HistoryTableComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [HistoryTableComponent, CountUpDirective, SplitTextDirective],
+      declarations: [TranslatePipe, HistoryTableComponent, CountUpDirective, SplitTextDirective],
       imports: [HttpClientTestingModule, FormsModule]
     });
     fixture = TestBed.createComponent(HistoryTableComponent);

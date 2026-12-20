@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { GoldDataService, HistoricalData } from '../../services/gold-data.service';
+import { I18nService } from '../../core/i18n.service';
 
 type KaratKey = 'k18' | 'k21' | 'k22' | 'k24';
 
@@ -24,19 +25,19 @@ export class HistoryTableComponent implements OnInit {
   page = 1;
 
   readonly karats: { label: string; key: KaratKey }[] = [
-    { label: 'عيار 18', key: 'k18' },
-    { label: 'عيار 21', key: 'k21' },
-    { label: 'عيار 22', key: 'k22' },
-    { label: 'عيار 24', key: 'k24' },
+    { label: 'x.k18', key: 'k18' },
+    { label: 'x.k21', key: 'k21' },
+    { label: 'x.k22', key: 'k22' },
+    { label: 'x.k24', key: 'k24' },
   ];
 
   readonly periods = [
-    { label: 'آخر 7 أيام', days: 7 },
-    { label: 'آخر 14 يومًا', days: 14 },
-    { label: 'آخر 30 يومًا', days: 30 },
+    { label: 'x.p7', days: 7 },
+    { label: 'x.p14', days: 14 },
+    { label: 'x.p30', days: 30 },
   ];
 
-  constructor(private readonly goldService: GoldDataService) {}
+  constructor(private readonly goldService: GoldDataService, private readonly i18n: I18nService) {}
 
   ngOnInit(): void {
     this.goldService.get30DayHistory().subscribe({
@@ -87,6 +88,6 @@ export class HistoryTableComponent implements OnInit {
 
   private formatDate(raw: string): string {
     const d = new Date(raw);
-    return isNaN(d.getTime()) ? raw : d.toLocaleDateString('ar-OM-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+    return isNaN(d.getTime()) ? raw : d.toLocaleDateString(this.i18n.current === 'ar' ? 'ar-OM-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 }

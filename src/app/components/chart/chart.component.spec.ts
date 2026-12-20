@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../core/translate.pipe';
 import { CountUpDirective } from '../../core/count-up.directive';
 import { SplitTextDirective } from '../../core/split-text.directive';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -14,7 +15,7 @@ describe('ChartComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ChartComponent, CountUpDirective, SplitTextDirective],
+      declarations: [TranslatePipe, ChartComponent, CountUpDirective, SplitTextDirective],
       imports: [CommonModule, HttpClientTestingModule, FormsModule]
     });
     fixture = TestBed.createComponent(ChartComponent);

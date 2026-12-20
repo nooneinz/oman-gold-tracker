@@ -50,6 +50,7 @@ export class I18nService {
     root.setAttribute('lang', lang);
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.body?.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.title = lang === 'ar' ? 'GoldOMR | قيمة الذهب، بوضوح' : 'GoldOMR | Gold value, made clear';
   }
 
   private readInitialLang(): Lang {

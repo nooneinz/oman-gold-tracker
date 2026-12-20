@@ -299,6 +299,7 @@
     [hidden]{display:none!important}
 
     /* floating button */
+    :host([data-nofab]) .fab{display:none!important}
     .fab{position:fixed;inset-block-end:var(--a11y-offset-bottom,16px);inset-inline-end:16px;width:58px;height:58px;border-radius:50%;
       border:0;cursor:pointer;z-index:2147483646;display:grid;place-items:center;color:var(--on-au);
       background:linear-gradient(145deg,#E2BE8A,var(--au) 55%,var(--au2));
@@ -514,6 +515,7 @@
         </div>
         <div class="ruler" hidden></div><div class="mask-top" hidden></div><div class="mask-bottom" hidden></div>`;
       this.fab = this.root.querySelector('.fab');
+      if (CFG.hideFab) this.host.setAttribute('data-nofab', '');
       this.panel = this.root.getElementById('panel');
       this.statusEl = this.root.getElementById('status');
       Guides.build(this.root);
@@ -649,6 +651,8 @@
     syncFromHost(true);
     Styler.apply();
     bindGlobal();
+    // Host app can open the panel from its own settings menu
+    window.addEventListener('a11y-widget:open', () => Panel.toggle(true));
     // Follow the host app's language / theme changes
     new MutationObserver(syncFromHost).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class'] });
     // Re-derive scaled base size when the host's responsive root size changes
@@ -661,7 +665,7 @@
     const lang = (root.lang || '').toLowerCase().startsWith('ar') ? 'ar' : (root.lang ? 'en' : state.lang);
     let changed = false;
     // On first load keep the user's saved widget language; afterwards follow the host.
-    if (!initial && lang !== state.lang) { state.lang = lang; changed = true; }
+    if ((!initial || CFG.followHostLang) && lang !== state.lang) { state.lang = lang; changed = true; }
     if (CFG.nativeDark) {
       const dark = root.classList.contains('dark');
       if (dark && state.contrast !== 'dark') { state.contrast = 'dark'; changed = true; }

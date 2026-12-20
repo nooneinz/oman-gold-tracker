@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../core/translate.pipe';
 import { CountUpDirective } from '../../core/count-up.directive';
 import { SplitTextDirective } from '../../core/split-text.directive';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
@@ -12,7 +13,7 @@ describe('CalculatorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CalculatorComponent, CountUpDirective, SplitTextDirective],
+      declarations: [TranslatePipe, CalculatorComponent, CountUpDirective, SplitTextDirective],
       imports: [FormsModule, HttpClientTestingModule]
     });
     fixture = TestBed.createComponent(CalculatorComponent);

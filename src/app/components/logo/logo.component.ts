@@ -1,32 +1,44 @@
 import { Component, Input } from '@angular/core';
 
+let uid = 0;
+
 /**
- * GoldOMR mark: a gold coin (mithqal) holding the eight-pointed star found in
- * Omani carved wood and plasterwork. Single gold colour, no gradients.
+ * Brand mark: a small gold mithqal coin, the same coin as the hero (milled rim,
+ * dotted ring and the two-square star engraved in the middle).
  */
 @Component({
   selector: 'app-logo',
   template: `
-    <span class="inline-flex items-center gap-2.5" dir="ltr">
-      <svg viewBox="0 0 64 64" [style.width.px]="size * 1.6" [style.height.px]="size * 1.6" fill="none"
-        [attr.stroke]="tone === 'light' ? '#E8C48A' : 'var(--gold)'" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="32" cy="32" r="28.5" stroke-width="2.6" />
-        <circle cx="32" cy="32" r="24" stroke-width="1.1" />
-        <rect x="19" y="19" width="26" height="26" stroke-width="2.4" />
-        <rect x="19" y="19" width="26" height="26" stroke-width="2.4" transform="rotate(45 32 32)" />
-        <circle cx="32" cy="32" r="4.2" [attr.fill]="tone === 'light' ? '#E8C48A' : 'var(--gold)'" stroke="none" />
-      </svg>
-      <span class="flex flex-col leading-none" [class.text-white]="tone === 'light'" [class.text-ink]="tone !== 'light'">
-        <span class="flex items-baseline gap-1">
-          <span class="font-semibold" [style.font-size.px]="size * 1.05">Gold</span>
-          <span class="font-medium tracking-[0.16em] text-gold" [style.font-size.px]="size * 0.62">OMR</span>
-        </span>
-        <span class="mt-1 font-medium opacity-75" dir="rtl" [style.font-size.px]="size * 0.6">ذهب عُمان</span>
-      </span>
-    </span>
-  `,
+    <svg viewBox="0 0 64 64" [style.width.px]="size * 1.9" [style.height.px]="size * 1.9" role="img" aria-label="GoldOMR">
+      <defs>
+        <radialGradient [attr.id]="id + 'f'" cx="36%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#FFF4CF" />
+          <stop offset=".38" stop-color="#EBC57E" />
+          <stop offset=".75" stop-color="#C08A33" />
+          <stop offset="1" stop-color="#8A5A17" />
+        </radialGradient>
+        <linearGradient [attr.id]="id + 'r'" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FCE7B0" />
+          <stop offset=".5" stop-color="#A8701F" />
+          <stop offset="1" stop-color="#6B430E" />
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="31" [attr.fill]="'url(#' + id + 'r)'" />
+      <circle cx="32" cy="32" r="27.5" [attr.fill]="'url(#' + id + 'f)'" />
+      <circle cx="32" cy="32" r="24" fill="none" stroke="#7A5218" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray=".1 2.6" stroke-linecap="round" />
+      <g fill="none" stroke="#6E4813" stroke-opacity=".85" stroke-linejoin="round">
+        <rect x="21" y="21" width="22" height="22" stroke-width="1.7" />
+        <rect x="21" y="21" width="22" height="22" stroke-width="1.7" transform="rotate(45 32 32)" />
+        <circle cx="32" cy="32" r="7.5" stroke-width="1.5" />
+        <circle cx="32" cy="32" r="3.6" stroke-width="1" />
+      </g>
+      <circle cx="32" cy="32" r="1.6" fill="#6E4813" fill-opacity=".85" />
+      <ellipse cx="24" cy="18" rx="12" ry="5" fill="#fff" fill-opacity=".22" transform="rotate(-30 24 18)" />
+    </svg>`
 })
 export class LogoComponent {
   @Input() size = 20;
+  /** Kept for template compatibility; the coin reads well on dark and light. */
   @Input() tone: 'auto' | 'light' = 'auto';
+  readonly id = `coin${++uid}`;
 }

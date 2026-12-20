@@ -1,22 +1,60 @@
 <header class="absolute inset-x-0 top-0 z-30 text-white">
   <div class="mx-auto flex h-[4.5rem] max-w-[75rem] items-center justify-between px-5 sm:px-8" dir="ltr">
-    <a href="#top" aria-label="GoldOMR"><app-logo [size]="24" tone="light"></app-logo></a>
+    <!-- the coin logo is the menu button: sections + language + accessibility -->
+    <div class="relative flex w-12 md:w-28">
+      <button type="button" class="logo-btn" (click)="toggle($event)" [attr.aria-expanded]="open" aria-controls="site-menu"
+        [attr.aria-label]="'x.menu' | tr">
+        <app-logo [size]="21"></app-logo>
+      </button>
 
-    <nav class="hidden items-center gap-8 text-[0.8rem] font-medium text-white/70 md:flex" dir="rtl" aria-label="التنقل الرئيسي">
+      <div *ngIf="open" id="site-menu" class="site-menu" role="dialog" [attr.aria-label]="'x.menu' | tr" [attr.dir]="'dir' | tr" (click)="$event.stopPropagation()">
+       <div class="menu-inner">
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-2.5">
+            <app-logo [size]="16"></app-logo>
+            <span class="font-semibold">Gold<span class="text-[#E8C48A]">OMR</span></span>
+          </span>
+          <button type="button" class="close-btn" (click)="close()" [attr.aria-label]="'x.close' | tr">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+
+        <p class="menu-label">{{ 'x.sections' | tr }}</p>
+        <nav class="menu-links" [attr.aria-label]="'x.nav.aria' | tr">
+          <a *ngFor="let l of links; let i = index" [href]="l.href" (click)="close()" [style.--i]="i">
+            <span>{{ l.key | tr }}</span>
+            <svg viewBox="0 0 24 24" class="chev h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+        </nav>
+
+        <p class="menu-label">{{ 'x.lang' | tr }}</p>
+        <div class="seg" role="radiogroup" [attr.aria-label]="'x.lang' | tr">
+          <button type="button" role="radio" [attr.aria-checked]="lang === 'ar'" [class.on]="lang === 'ar'" (click)="setLang('ar')" lang="ar">العربية</button>
+          <button type="button" role="radio" [attr.aria-checked]="lang === 'en'" [class.on]="lang === 'en'" (click)="setLang('en')" lang="en">English</button>
+        </div>
+
+        <p class="menu-label">{{ 'x.a11y' | tr }}</p>
+        <button type="button" class="a11y-row" (click)="openA11y()">
+          <span class="a11y-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><circle cx="12" cy="4.5" r="2" /><path d="M4 8.5c2.6.7 5.3 1 8 1s5.4-.3 8-1l.5 1.9c-2.1.6-4.3.9-6.5 1.1V14l2.4 7.1-1.9.7L12 15.6l-2.5 6.2-1.9-.7L10 14v-2.5c-2.2-.2-4.4-.5-6.5-1.1Z" /></svg>
+          </span>
+          <span class="flex-1 text-start">
+            <span class="block text-[0.85rem] font-medium text-white">{{ 'x.a11y.open' | tr }}</span>
+            <span class="block text-[0.7rem] text-white/55">{{ 'x.a11y.hint' | tr }}</span>
+          </span>
+          <kbd class="num hidden text-[0.65rem] text-white/50 md:inline" dir="ltr">Alt+A</kbd>
+        </button>
+       </div>
+      </div>
+    </div>
+
+    <nav class="hidden items-center gap-8 text-[0.8rem] font-medium text-white/70 md:flex" [attr.dir]="'dir' | tr" [attr.aria-label]="'x.nav.aria' | tr">
       <a *ngFor="let l of links; let first = first" [href]="l.href"
-        class="transition hover:text-[#E8C48A]" [class.text-white]="first" [class.font-semibold]="first">{{ l.label }}</a>
+        class="transition hover:text-[#E8C48A]" [class.text-white]="first" [class.font-semibold]="first">{{ l.key | tr }}</a>
     </nav>
 
-    <div class="flex items-center gap-3 text-white/75">
-      <button type="button" (click)="toggleTheme()" role="switch" [attr.aria-checked]="(theme$ | async) === 'dark'"
-        aria-label="تبديل الوضع الفاتح والداكن"
-        class="relative h-6 w-11 rounded-full border border-white/25 bg-white/10 backdrop-blur transition">
-        <span class="absolute top-0.5 flex h-[1.125rem] w-[1.125rem] items-center justify-center rounded-full bg-[#E2B876] shadow transition-all"
-          [ngClass]="(theme$ | async) === 'dark' ? 'right-0.5' : 'left-0.5'">
-          <svg *ngIf="(theme$ | async) !== 'dark'" viewBox="0 0 24 24" class="h-3 w-3 text-white" fill="currentColor"><circle cx="12" cy="12" r="5" /></svg>
-          <svg *ngIf="(theme$ | async) === 'dark'" viewBox="0 0 24 24" class="h-3 w-3 text-black" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" /></svg>
-        </span>
-      </button>
-    </div>
+    <span class="w-12 md:w-28" aria-hidden="true"></span>
   </div>
 </header>
+
+<div *ngIf="open" class="menu-backdrop" aria-hidden="true"></div>
