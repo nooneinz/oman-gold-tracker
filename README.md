@@ -1,7 +1,7 @@
 # GoldOMR — متتبع أسعار الذهب في عُمان
 
-**الموقع المنشور:** https://oman-gold-tracker.vercel.app
-**الكود:** https://github.com/nooneinz/oman-gold-tracker
+- **الموقع المنشور:** https://oman-gold-tracker.vercel.app
+- **الكود:** https://github.com/nooneinz/oman-gold-tracker
 
 ![الواجهة الرئيسية](docs/screenshots/hero.jpg)
 
