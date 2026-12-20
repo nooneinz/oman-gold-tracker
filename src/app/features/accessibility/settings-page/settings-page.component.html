@@ -11,7 +11,8 @@
   </header>
 
   <div class="scroll">
-    <div class="content" *ngIf="{ s: state$ | async, lang: lang$ | async, theme: theme$ | async, status: status$ | async, voices: voiceOptions$ | async } as v">
+    <div class="content" *ngFor="let nav of pages$ | async" [class.fwd]="nav.dir === 'fwd'" [class.back]="nav.dir === 'back'">
+     <ng-container *ngIf="{ s: state$ | async, lang: lang$ | async, theme: theme$ | async, status: status$ | async, voices: voiceOptions$ | async } as v">
       <ng-container [ngSwitch]="view$ | async">
 
         <!-- ============ root ============ -->
@@ -149,6 +150,7 @@
         </ng-container>
 
       </ng-container>
+     </ng-container>
     </div>
   </div>
 </div>

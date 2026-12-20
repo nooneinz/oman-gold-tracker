@@ -155,6 +155,15 @@ select.field {
 }
 .hero-copy { text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
 
+/* Motion tokens: every animation uses these (see charles-ux-animation rules) */
+:root {
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);     /* things entering / leaving */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* things moving while staying on screen */
+  --dur-press: 150ms;
+  --dur-small: 220ms;   /* menus, popovers, switches */
+  --dur-panel: 280ms;   /* pages, sheets */
+}
+
 /* Element being read aloud by the reader mode (see features/accessibility) */
 .a11y-reading { outline: 3px solid #E8C48A; outline-offset: 4px; border-radius: 6px; background-color: rgba(232, 196, 138, .14) !important; }
 

@@ -10,7 +10,7 @@
 .page {
   position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column;
   background: radial-gradient(120% 50% at 50% 0%, rgba(232, 196, 138, .12), transparent 60%), var(--a-bg);
-  color: var(--a-ink); font-family: var(--font-ui, inherit); animation: page-in .28s cubic-bezier(.2, .8, .2, 1);
+  color: var(--a-ink); font-family: var(--font-ui, inherit); animation: page-in var(--dur-panel) var(--ease-out);
 }
 .bar {
   flex: none; display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: .5rem;
@@ -37,8 +37,22 @@ kbd {
   flex: none; padding: .2rem .55rem; border-radius: .45rem; border: 1px solid var(--a-line); border-bottom-width: 2px; background: var(--a-bg);
   font: 600 .78rem ui-monospace, Consolas, monospace; white-space: nowrap;
 }
+/* page-to-page slide: moves the way the user navigated, mirrored in right-to-left */
+.content { --from: 28px; }
+.page[dir="rtl"] .content { --from: -28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .content.fwd { animation: slide-in var(--dur-panel) var(--ease-out) both; }
+  .content.back { animation: slide-in var(--dur-panel) var(--ease-out) both; --from: -28px; }
+  .page[dir="rtl"] .content.back { --from: 28px; }
+}
+/* reduced motion: no movement, a short fade still explains the change */
+@media (prefers-reduced-motion: reduce) {
+  .content.fwd, .content.back { animation: fade-in 150ms ease both; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(var(--from)); } to { opacity: 1; transform: none; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .page { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .page { animation: fade-in 150ms ease; } }
 .about { padding: 1rem; display: grid; gap: .4rem; }
 .about p { margin: 0; font-size: .85rem; line-height: 1.6; color: var(--a-mut); }
 .about .ver { font-size: .78rem; color: var(--a-gold); }

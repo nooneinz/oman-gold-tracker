@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
-import { combineLatest, map, Observable } from 'rxjs';
+import { combineLatest, map, Observable, shareReplay } from 'rxjs';
 import { A11yStateService } from '../a11y-state.service';
 import { A11ySpeechService } from '../a11y-speech.service';
 import { A11yReaderService, A11Y_UI_ATTR } from '../a11y-reader.service';
@@ -28,7 +28,19 @@ export class SettingsPageComponent {
   @ViewChild('closeBtn') closeBtn?: ElementRef<HTMLButtonElement>;
 
   readonly open$ = this.ui.open$;
-  readonly view$: Observable<SettingsView> = this.ui.stack$.pipe(map(s => s[s.length - 1]));
+  private prevDepth = 1;
+  /** Current page plus the direction we moved, so pages can slide the way the user navigated. */
+  private readonly nav$ = this.ui.stack$.pipe(
+    map(s => {
+      const dir = s.length >= this.prevDepth ? 'fwd' : 'back';
+      this.prevDepth = s.length;
+      return { view: s[s.length - 1], dir };
+    }),
+    shareReplay({ bufferSize: 1, refCount: true })
+  );
+  readonly view$: Observable<SettingsView> = this.nav$.pipe(map(n => n.view));
+  /** One-item list: *ngFor re-creates the page element on every change, restarting its slide animation. */
+  readonly pages$ = this.nav$.pipe(map(n => [n]));
   readonly canGoBack$ = this.ui.stack$.pipe(map(s => s.length > 1));
   readonly title$ = this.view$.pipe(map(v => VIEW_TITLES[v]));
   readonly state$ = this.state.state$;

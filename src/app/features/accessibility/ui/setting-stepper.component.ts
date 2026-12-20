@@ -17,7 +17,7 @@ import { ROW_STYLES } from './row.styles';
     </div>`,
   styles: [ROW_STYLES, `
     .ctl { flex: none; display: flex; align-items: center; gap: .5rem; }
-    .sb { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--a-line); background: var(--a-bg); color: var(--a-ink);
+    .sb { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--a-line); background: var(--a-bg); color: var(--a-ink);
       font-size: 1.15rem; font-weight: 700; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: border-color .2s, opacity .2s; }
     .sb:hover:not(:disabled) { border-color: var(--a-gold); }
     .sb:disabled { opacity: .35; cursor: default; }
