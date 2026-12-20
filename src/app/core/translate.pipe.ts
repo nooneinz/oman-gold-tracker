@@ -10,7 +10,7 @@ import { I18nService } from './i18n.service';
 export class TranslatePipe implements PipeTransform {
   constructor(private readonly i18n: I18nService) {}
 
-  transform(key: string): string {
-    return this.i18n.translate(key);
+  transform(key: string | null | undefined): string {
+    return key ? this.i18n.translate(key) : '';
   }
 }

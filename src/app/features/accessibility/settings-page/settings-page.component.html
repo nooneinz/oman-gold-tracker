@@ -1,0 +1,134 @@
+<div *ngIf="open$ | async" class="page" [attr.data-a11y-ui]="''" [attr.dir]="'dir' | tr" role="dialog" aria-modal="true" [attr.aria-label]="title$ | async | tr">
+  <header class="bar">
+    <button *ngIf="canGoBack$ | async; else spacer" type="button" class="icon-btn" (click)="back()" [attr.aria-label]="'a.back' | tr">
+      <app-a11y-icon name="back" [flip]="true"></app-a11y-icon>
+    </button>
+    <ng-template #spacer><span class="icon-btn ghost"></span></ng-template>
+    <h2 class="title">{{ title$ | async | tr }}</h2>
+    <button #closeBtn type="button" class="icon-btn" (click)="close()" [attr.aria-label]="'x.close' | tr">
+      <app-a11y-icon name="close"></app-a11y-icon>
+    </button>
+  </header>
+
+  <div class="scroll">
+    <div class="content" *ngIf="{ s: state$ | async, lang: lang$ | async, theme: theme$ | async, status: status$ | async, voices: voiceOptions$ | async } as v">
+      <ng-container [ngSwitch]="view$ | async">
+
+        <!-- ============ root ============ -->
+        <ng-container *ngSwitchCase="'root'">
+          <app-setting-group>
+            <app-setting-nav icon="person" [title]="'a.root.a11y' | tr" [subtitle]="'a.root.a11y.d' | tr" (activated)="go('a11y')"></app-setting-nav>
+            <app-setting-nav icon="globe" [title]="'a.root.lang' | tr" [value]="v.lang === 'ar' ? 'العربية' : 'English'" (activated)="go('language')"></app-setting-nav>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ language ============ -->
+        <ng-container *ngSwitchCase="'language'">
+          <app-setting-group [footer]="'a.lang.note' | tr">
+            <app-setting-choice [label]="'a.root.lang' | tr" [options]="languageOptions()" [value]="v.lang" (valueChange)="setLang($event)"></app-setting-choice>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ accessibility index ============ -->
+        <ng-container *ngSwitchCase="'a11y'">
+          <app-setting-group [title]="'a.quick' | tr" [footer]="'a.rmode.note' | tr">
+            <app-setting-switch icon="speaker" [title]="'a.reader' | tr" [description]="'a.reader.d' | tr"
+              [checked]="!!v.s?.reader" (checkedChange)="setReader($event)"></app-setting-switch>
+          </app-setting-group>
+
+          <app-setting-group [title]="'a.vision' | tr">
+            <app-setting-nav icon="textsize" [title]="'a.text' | tr" [subtitle]="'a.text.d' | tr" [value]="v.s?.size + '%'" (activated)="go('text')"></app-setting-nav>
+            <app-setting-nav icon="palette" [title]="'a.colors' | tr" [subtitle]="'a.colors.d' | tr" (activated)="go('colors')"></app-setting-nav>
+          </app-setting-group>
+
+          <app-setting-group [title]="'a.hearing' | tr">
+            <app-setting-nav icon="speaker" [title]="'a.voice' | tr" [subtitle]="'a.voice.d' | tr" [value]="(v.s?.reader ? 'a.on' : 'a.off') | tr" (activated)="go('voice')"></app-setting-nav>
+          </app-setting-group>
+
+          <app-setting-group [title]="'a.focusgrp' | tr">
+            <app-setting-nav icon="bolt" [title]="'a.motion' | tr" [subtitle]="'a.motion.d' | tr" (activated)="go('motion')"></app-setting-nav>
+          </app-setting-group>
+
+          <app-setting-group [title]="'a.general' | tr">
+            <app-setting-nav icon="keyboard" [title]="'a.shortcuts' | tr" [subtitle]="'a.shortcuts.d' | tr" (activated)="go('shortcuts')"></app-setting-nav>
+            <app-setting-nav icon="reset" [title]="'a.reset' | tr" (activated)="reset(trFn)"></app-setting-nav>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ display & text size ============ -->
+        <ng-container *ngSwitchCase="'text'">
+          <app-setting-group [footer]="'a.size.hint' | tr">
+            <app-setting-stepper icon="textsize" [title]="'a.size' | tr" [value]="v.s?.size + '%'"
+              [canDec]="(v.s?.size || 0) > sizeMin" [canInc]="(v.s?.size || 0) < sizeMax" (dec)="step('size', -1)" (inc)="step('size', 1)"></app-setting-stepper>
+            <app-setting-stepper icon="letter" [title]="'a.letter' | tr" [value]="(v.s?.letter || 0) + ' / ' + levelMax"
+              [canDec]="(v.s?.letter || 0) > 0" [canInc]="(v.s?.letter || 0) < levelMax" (dec)="step('letter', -1)" (inc)="step('letter', 1)"></app-setting-stepper>
+            <app-setting-stepper icon="line" [title]="'a.line' | tr" [value]="(v.s?.line || 0) + ' / ' + levelMax"
+              [canDec]="(v.s?.line || 0) > 0" [canInc]="(v.s?.line || 0) < levelMax" (dec)="step('line', -1)" (inc)="step('line', 1)"></app-setting-stepper>
+          </app-setting-group>
+          <app-setting-group>
+            <app-setting-switch icon="bold" [title]="'a.bold' | tr" [description]="'a.bold.d' | tr" [checked]="!!v.s?.bold" (checkedChange)="patch({ bold: $event })"></app-setting-switch>
+            <app-setting-switch icon="dyslexia" [title]="'a.dys' | tr" [description]="'a.dys.d' | tr" [checked]="!!v.s?.dyslexia" (checkedChange)="patch({ dyslexia: $event })"></app-setting-switch>
+            <app-setting-switch icon="link" [title]="'a.links' | tr" [checked]="!!v.s?.links" (checkedChange)="patch({ links: $event })"></app-setting-switch>
+            <app-setting-switch icon="ruler" [title]="'a.ruler' | tr" [description]="'a.ruler.d' | tr" [checked]="!!v.s?.ruler" (checkedChange)="patch({ ruler: $event })"></app-setting-switch>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ colours & contrast ============ -->
+        <ng-container *ngSwitchCase="'colors'">
+          <app-setting-group [title]="'a.appearance' | tr">
+            <app-setting-choice [label]="'a.appearance' | tr" [options]="appearanceOptions(trFn)" [value]="v.theme" (valueChange)="setTheme($event)"></app-setting-choice>
+          </app-setting-group>
+          <app-setting-group [title]="'a.contrast' | tr">
+            <app-setting-choice [label]="'a.contrast' | tr" [options]="contrastOptions(trFn)" [value]="v.s?.contrast || 'none'" (valueChange)="patch({ contrast: $event })"></app-setting-choice>
+          </app-setting-group>
+          <app-setting-group [title]="'a.filters' | tr" [footer]="'a.filters.d' | tr">
+            <app-setting-choice [label]="'a.filters' | tr" [options]="filterOptions(trFn)" [value]="v.s?.filter || 'none'" (valueChange)="patch({ filter: $event })"></app-setting-choice>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ voice reader ============ -->
+        <ng-container *ngSwitchCase="'voice'">
+          <app-setting-group [footer]="('a.rmode.note' | tr) + ' ' + ('a.rmode.tap' | tr)">
+            <app-setting-switch icon="speaker" [title]="'a.reader' | tr" [description]="'a.reader.d' | tr" [checked]="!!v.s?.reader" (checkedChange)="setReader($event)"></app-setting-switch>
+          </app-setting-group>
+
+          <app-setting-group *ngIf="speechSupported" [title]="'a.voices' | tr">
+            <app-setting-select [title]="'a.voiceAr' | tr" [autoLabel]="'a.auto' | tr" [options]="v.voices?.ar || []" [value]="v.s?.voiceAr || ''" (valueChange)="patch({ voiceAr: $event })"></app-setting-select>
+            <app-setting-select [title]="'a.voiceEn' | tr" [autoLabel]="'a.auto' | tr" [options]="v.voices?.en || []" [value]="v.s?.voiceEn || ''" (valueChange)="patch({ voiceEn: $event })"></app-setting-select>
+            <app-setting-slider [title]="'a.rate' | tr" [min]="0.5" [max]="1.5" [step]="0.1" [value]="v.s?.rate || 0.9"
+              [minLabel]="'a.slow' | tr" [maxLabel]="'a.fast' | tr" (valueChange)="patch({ rate: $event })"></app-setting-slider>
+            <app-setting-nav icon="play" [title]="'a.test' | tr" (activated)="testVoice(trFn)"></app-setting-nav>
+          </app-setting-group>
+          <p *ngIf="!speechSupported" class="note">{{ 'a.nospeech' | tr }}</p>
+
+          <app-setting-group [title]="'a.sleep' | tr" [footer]="'a.sleep.d' | tr">
+            <app-setting-choice [label]="'a.sleep' | tr" [options]="sleepOptions(trFn)" [value]="v.s?.sleepMin || 0" (valueChange)="patch({ sleepMin: $event })"></app-setting-choice>
+          </app-setting-group>
+
+          <app-setting-group [footer]="'a.readpage.d' | tr">
+            <app-setting-nav icon="play" [title]="'a.readpage' | tr" (activated)="readWholePage()"></app-setting-nav>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ motion & focus ============ -->
+        <ng-container *ngSwitchCase="'motion'">
+          <app-setting-group>
+            <app-setting-switch icon="bolt" [title]="'a.calm' | tr" [description]="'a.calm.d' | tr" [checked]="!!v.s?.calm" (checkedChange)="patch({ calm: $event })"></app-setting-switch>
+            <app-setting-switch icon="focus" [title]="'a.focus' | tr" [description]="'a.focus.d' | tr" [checked]="!!v.s?.focus" (checkedChange)="patch({ focus: $event })"></app-setting-switch>
+          </app-setting-group>
+        </ng-container>
+
+        <!-- ============ shortcuts ============ -->
+        <ng-container *ngSwitchCase="'shortcuts'">
+          <app-setting-group [title]="'a.sc.kb' | tr">
+            <div class="sc" *ngFor="let s of keyboardShortcuts"><span class="sc-t">{{ s.labelKey | tr }}</span><kbd dir="ltr">{{ s.keys }}</kbd></div>
+          </app-setting-group>
+          <app-setting-group [title]="'a.sc.touch' | tr">
+            <div class="sc" *ngFor="let p of pointerShortcuts"><span class="sc-t">{{ p[1] | tr }}</span><span class="sc-k">{{ p[0] | tr }}</span></div>
+          </app-setting-group>
+        </ng-container>
+
+      </ng-container>
+    </div>
+  </div>
+</div>

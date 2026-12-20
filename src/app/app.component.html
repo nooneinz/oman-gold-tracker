@@ -1,7 +1,8 @@
 <div class="relative min-h-screen bg-page text-ink">
+  <a class="skip-link" href="#main" (click)="skipToContent($event)">{{ 'a.skip' | tr }}</a>
   <app-header></app-header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <app-hero></app-hero>
     <app-price-cards></app-price-cards>
     <app-calculator></app-calculator>
@@ -11,3 +12,5 @@
 
   <app-footer></app-footer>
 </div>
+
+<app-a11y-shell></app-a11y-shell>

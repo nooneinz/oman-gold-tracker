@@ -7,40 +7,30 @@ import { CalculatorComponent } from './components/calculator/calculator.componen
 import { ChartComponent } from './components/chart/chart.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
-import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { HistoryTableComponent } from './components/history-table/history-table.component';
 import { PriceCardComponent } from './components/price-card/price-card.component';
 import { PriceCardsComponent } from './components/price-cards/price-cards.component';
-import { AlertsComponent } from './components/alerts/alerts.component';
-import { SettingsComponent } from './components/settings/settings.component';
 import { LogoComponent } from './components/logo/logo.component';
-import { BottomNavComponent } from './components/bottom-nav/bottom-nav.component';
 import { CountUpDirective } from './core/count-up.directive';
-import { SplitTextDirective } from './core/split-text.directive';
-import { TranslatePipe } from './core/translate.pipe';
+import { SharedModule } from './shared/shared.module';
+import { AccessibilityModule } from './features/accessibility/accessibility.module';
 
 describe('AppComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({
-    imports: [CommonModule, FormsModule, HttpClientTestingModule],
+    imports: [CommonModule, FormsModule, HttpClientTestingModule, SharedModule, AccessibilityModule],
     declarations: [
       AppComponent,
       CalculatorComponent,
       ChartComponent,
       FooterComponent,
       HeaderComponent,
-      SidebarComponent,
       HeroComponent,
       HistoryTableComponent,
       PriceCardComponent,
       PriceCardsComponent,
-      AlertsComponent,
-      SettingsComponent,
       LogoComponent,
-      BottomNavComponent,
-      TranslatePipe,
-      CountUpDirective,
-      SplitTextDirective
+      CountUpDirective
     ]
   }));
 

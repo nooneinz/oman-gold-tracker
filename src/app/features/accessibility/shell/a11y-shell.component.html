@@ -1,0 +1,53 @@
+<!-- reading guides: ruler and focus mask follow the pointer -->
+<ng-container *ngIf="state$ | async as s">
+  <div *ngIf="s.ruler" class="ruler" [style.top.px]="guideY - 20" aria-hidden="true"></div>
+  <ng-container *ngIf="s.focus">
+    <div class="mask" [style.top]="0" [style.height.px]="guideY - 46" aria-hidden="true"></div>
+    <div class="mask" [style.top.px]="guideY + 46" [style.bottom]="0" aria-hidden="true"></div>
+  </ng-container>
+</ng-container>
+
+<!-- reader bar: visible only while reader mode is on, always one tap from stopping -->
+<div *ngIf="(state$ | async)?.reader && !(settingsOpen$ | async)" class="bar" [attr.data-a11y-ui]="''" [attr.dir]="'dir' | tr" role="region" [attr.aria-label]="'a.bar.title' | tr">
+  <div class="info">
+    <span class="dot" [class.live]="(status$ | async) === 'speaking'" aria-hidden="true"></span>
+    <span class="txt">
+      <strong>{{ 'a.bar.title' | tr }}</strong>
+      <small>
+        {{ ((status$ | async) === 'idle' ? 'a.bar.hint' : 'a.bar.reading') | tr }}
+        <ng-container *ngIf="minutesLeft$ | async as m"> · {{ 'a.bar.timer' | tr }} {{ m }} {{ 'a.bar.min' | tr }}</ng-container>
+      </small>
+    </span>
+  </div>
+  <div class="btns">
+    <button *ngIf="(status$ | async) !== 'idle'" type="button" class="b" (click)="pauseToggle()"
+      [attr.aria-label]="((status$ | async) === 'paused' ? 'a.bar.resume' : 'a.bar.pause') | tr">
+      <app-a11y-icon [name]="(status$ | async) === 'paused' ? 'play' : 'pause'"></app-a11y-icon>
+    </button>
+    <button *ngIf="(status$ | async) !== 'idle'" type="button" class="b" (click)="stop()" [attr.aria-label]="'a.bar.stop' | tr">
+      <app-a11y-icon name="stop"></app-a11y-icon>
+    </button>
+    <button type="button" class="b exit" (click)="exit()">{{ 'a.bar.exit' | tr }}</button>
+  </div>
+</div>
+
+<!-- "Read" button next to selected text -->
+<ng-container *ngIf="selection$ | async as sel">
+  <button type="button" class="sel" [attr.data-a11y-ui]="''" [style.left.px]="clampX(sel.x - 40)" [style.top.px]="sel.y" (click)="readSelection(sel.text)">
+    <app-a11y-icon name="speaker"></app-a11y-icon> {{ 'a.sel.read' | tr }}
+  </button>
+</ng-container>
+
+<!-- right-click menu (reader mode) -->
+<div *ngIf="menu$ | async as m" class="menu" [attr.data-a11y-ui]="''" role="menu" [attr.dir]="'dir' | tr" [style.left.px]="clampX(m.x)" [style.top.px]="clampY(m.y)">
+  <button type="button" role="menuitem" (click)="menuRead(m)">{{ 'a.ctx.this' | tr }}</button>
+  <button type="button" role="menuitem" (click)="menuReadFrom(m)">{{ 'a.ctx.here' | tr }}</button>
+  <button type="button" role="menuitem" (click)="menuStop()">{{ 'a.ctx.stop' | tr }}</button>
+</div>
+
+<!-- status message, announced to screen readers -->
+<div class="toast-wrap" [attr.data-a11y-ui]="''" role="status" aria-live="polite">
+  <div *ngIf="toast$ | async as t" class="toast">{{ t }}</div>
+</div>
+
+<app-settings-page></app-settings-page>

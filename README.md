@@ -304,10 +304,17 @@ vercel deploy --prod
 
 ## إمكانية الوصول · Accessibility
 
-الزر الأزرق العائم (أو `Alt + A`) يفتح أدوات: القارئ الصوتي، تكبير النص (100–200%)، المسافات بين الحروف والأسطر، التباين (عالٍ/ليلي/عكس)، فلاتر عمى الألوان، وأوضاع الصرع وعسر القراءة والتركيز. الاختصارات: `Alt+R` قراءة، `Alt+C` تباين، `Alt +/-` حجم النص، `Alt+0` إعادة ضبط.
-الكود: `src/assets/a11y/widget.js` (واجهة معزولة بـ Shadow DOM) و`src/app/core/accessibility.service.ts` (ربط خيار «ليلي» بثيم التطبيق).
+من قائمة العملة ← «الإعدادات» ← «إمكانية الوصول» (أو `Alt + A`): صفحة إعدادات كاملة بنمط الإعدادات العالمية.
 
-A floating button (or `Alt + A`) opens a voice reader, text sizing, spacing, contrast modes, colour-blindness filters and epilepsy / dyslexia / focus profiles. Code: `src/assets/a11y/widget.js` and `src/app/core/accessibility.service.ts`.
+- **وضع القارئ**: تفعّله مرة، ثم تضغط أي كلمة أو فقرة فيقرأها فقط؛ لا يقرأ شيئاً من نفسه. تحديد نص يظهر معه زر «اقرأ»، وكليك يمين يعطي «اقرأ هذا / من هنا / إيقاف»، ومؤقّت إيقاف تلقائي.
+- **حجم النص** 100–200% مع تباعد الحروف والأسطر وخط لعسر القراءة، والتصميم يبقى ثابتاً.
+- **الألوان**: ثيم فاتح/داكن، تباين عالٍ/معكوس، وفلاتر عمى الألوان (بروتانوبيا، ديوتيرانوبيا، ترايتانوبيا، أحادي اللون).
+- **اختصارات**: `Alt+A` الإعدادات، `Alt+R` القارئ، `Alt+P` قراءة الصفحة، `Alt+S` إيقاف، `Alt+C` التباين، `Alt +/-` الحجم، `Alt+0` إعادة ضبط. على الجوال: ضغطة مطوّلة على العملة تشغّل القارئ.
+- رابط «تخطَّ إلى المحتوى» وعلامات دلالية لقارئات الشاشة.
+
+الكود: `src/app/features/accessibility/` (خدمات الحالة والصوت والقارئ والاختصارات، ومكوّنات صفحة الإعدادات القابلة لإعادة الاستخدام).
+
+Settings → Accessibility (or `Alt + A`) is a full-page settings area: tap-to-read reader mode (never reads on its own, with selection, right-click and an auto-stop timer), text size 100–200%, spacing and dyslexia font, contrast modes, colour-blindness filters, keyboard and touch shortcuts. Code: `src/app/features/accessibility/`.
 
 ## Security
 

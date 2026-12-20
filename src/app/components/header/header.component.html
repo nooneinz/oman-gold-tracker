@@ -1,9 +1,10 @@
 <header class="absolute inset-x-0 top-0 z-30 text-white">
   <div class="mx-auto grid h-[4.5rem] max-w-[75rem] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8" dir="ltr">
-    <!-- the coin logo is the menu button: sections + language + accessibility -->
+    <!-- the coin is the menu button (long-press = reader mode): sections + settings -->
     <div class="relative flex justify-self-start">
       <button type="button" class="logo-btn" (click)="toggle($event)" [attr.aria-expanded]="open" aria-controls="site-menu"
-        [attr.aria-label]="'x.menu' | tr">
+        [attr.aria-label]="'x.menu' | tr"
+        (pointerdown)="pressStart()" (pointerup)="pressEnd()" (pointerleave)="pressEnd()" (pointercancel)="pressEnd()" (contextmenu)="$event.preventDefault()">
         <app-logo [size]="21"></app-logo>
         <span class="wordmark wm-head" aria-hidden="true"><span class="wm-gold">Gold</span><span class="wm-omr">OMR</span></span>
       </button>
@@ -11,7 +12,7 @@
       <div *ngIf="open" id="site-menu" class="site-menu" role="dialog" [attr.aria-label]="'x.menu' | tr" [attr.dir]="'dir' | tr" (click)="$event.stopPropagation()">
        <div class="menu-inner">
         <div class="flex items-center justify-between">
-          <span class="flex items-center gap-2.5">
+          <span class="menu-brand flex items-center gap-2.5">
             <app-logo [size]="16"></app-logo>
             <span class="wordmark" dir="ltr" aria-label="GoldOMR"><span class="wm-gold">Gold</span><span class="wm-omr">OMR</span></span>
           </span>
@@ -20,36 +21,23 @@
           </button>
         </div>
 
-        <p class="menu-label">{{ 'x.sections' | tr }}</p>
+        <p class="menu-label m-hide">{{ 'x.sections' | tr }}</p>
         <nav class="menu-links" [attr.aria-label]="'x.nav.aria' | tr">
-          <a *ngFor="let l of links; let i = index" [href]="l.href" (click)="close()" [style.--i]="i">
-            <span>{{ l.key | tr }}</span>
+          <a *ngFor="let l of links; let i = index" [href]="l.href" (click)="close()" [style.--i]="i" [class.act]="i === 0">
+            <span class="lk">{{ l.key | tr }}</span>
+            <svg viewBox="0 0 24 24" class="chev h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+          <a href="#" class="settings-link" (click)="$event.preventDefault(); openSettings()" [style.--i]="links.length">
+            <span class="lk">{{ 'a.settings' | tr }}</span>
             <svg viewBox="0 0 24 24" class="chev h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
           </a>
         </nav>
 
-        <p class="menu-label">{{ 'x.lang' | tr }}</p>
-        <div class="seg" role="radiogroup" [attr.aria-label]="'x.lang' | tr">
-          <button type="button" role="radio" [attr.aria-checked]="lang === 'ar'" [class.on]="lang === 'ar'" (click)="setLang('ar')" lang="ar">العربية</button>
-          <button type="button" role="radio" [attr.aria-checked]="lang === 'en'" [class.on]="lang === 'en'" (click)="setLang('en')" lang="en">English</button>
-        </div>
-
-        <p class="menu-label">{{ 'x.a11y' | tr }}</p>
-        <button type="button" class="a11y-row" (click)="openA11y()">
-          <span class="a11y-ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><circle cx="12" cy="4.5" r="2" /><path d="M4 8.5c2.6.7 5.3 1 8 1s5.4-.3 8-1l.5 1.9c-2.1.6-4.3.9-6.5 1.1V14l2.4 7.1-1.9.7L12 15.6l-2.5 6.2-1.9-.7L10 14v-2.5c-2.2-.2-4.4-.5-6.5-1.1Z" /></svg>
-          </span>
-          <span class="flex-1 text-start">
-            <span class="block text-[0.85rem] font-medium text-white">{{ 'x.a11y.open' | tr }}</span>
-            <span class="block text-[0.7rem] text-white/55">{{ 'x.a11y.hint' | tr }}</span>
-          </span>
-          <kbd class="num hidden text-[0.65rem] text-white/50 md:inline" dir="ltr">Alt+A</kbd>
-        </button>
        </div>
       </div>
     </div>
 
-    <nav class="hidden items-center gap-8 text-[0.8rem] font-medium text-white/70 md:flex" [attr.dir]="'dir' | tr" [attr.aria-label]="'x.nav.aria' | tr">
+    <nav class="hidden items-center gap-8 text-[0.8rem] font-medium text-white/70 lg:flex" [attr.dir]="'dir' | tr" [attr.aria-label]="'x.nav.aria' | tr">
       <a *ngFor="let l of links; let first = first" [href]="l.href"
         class="transition hover:text-[#E8C48A]" [class.text-white]="first" [class.font-semibold]="first">{{ l.key | tr }}</a>
     </nav>
@@ -57,5 +45,3 @@
     <span aria-hidden="true"></span>
   </div>
 </header>
-
-<div *ngIf="open" class="menu-backdrop" aria-hidden="true"></div>

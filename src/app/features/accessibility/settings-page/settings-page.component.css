@@ -1,0 +1,41 @@
+/* Full-page settings area. Tokens come from the site's own theme variables so dark and light both work. */
+:host {
+  --a-bg: var(--page, #050505);
+  --a-card: var(--field, #11100d);
+  --a-ink: var(--ink, #f6f0e2);
+  --a-mut: var(--muted, #a79d8a);
+  --a-line: var(--line, rgba(222, 184, 105, .17));
+  --a-gold: var(--gold-strong, #ebcf8a);
+}
+.page {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column;
+  background: radial-gradient(120% 50% at 50% 0%, rgba(232, 196, 138, .12), transparent 60%), var(--a-bg);
+  color: var(--a-ink); font-family: var(--font-ui, inherit); animation: page-in .28s cubic-bezier(.2, .8, .2, 1);
+}
+.bar {
+  flex: none; display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: .5rem;
+  padding: .75rem max(1rem, env(safe-area-inset-left)) .75rem max(1rem, env(safe-area-inset-right));
+  border-bottom: 1px solid var(--a-line); background: color-mix(in srgb, var(--a-bg) 88%, transparent); backdrop-filter: blur(12px);
+}
+.title { margin: 0; text-align: center; font-size: 1.05rem; font-weight: 700; }
+.icon-btn {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--a-line); background: var(--a-card); color: var(--a-gold); transition: border-color .2s, transform .2s;
+}
+.icon-btn:hover { border-color: var(--a-gold); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 2px; }
+.icon-btn.ghost { border: 0; background: transparent; cursor: default; pointer-events: none; }
+.scroll { flex: 1; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1rem calc(3rem + env(safe-area-inset-bottom, 0px)); }
+.content { width: 100%; max-width: 40rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+.content > *, .content ::ng-deep app-setting-group { min-width: 0; }
+.note { margin: 0; padding: .9rem 1rem; border-radius: 1rem; border: 1px dashed var(--a-line); color: var(--a-mut); font-size: .85rem; }
+.sc { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1rem; font-size: .9rem; }
+.sc-t { flex: 1; min-width: 0; }
+.sc-k { flex: none; max-width: 45%; text-align: end; font-size: .8rem; color: var(--a-mut); }
+kbd {
+  flex: none; padding: .2rem .55rem; border-radius: .45rem; border: 1px solid var(--a-line); border-bottom-width: 2px; background: var(--a-bg);
+  font: 600 .78rem ui-monospace, Consolas, monospace; white-space: nowrap;
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page { animation: none; } }

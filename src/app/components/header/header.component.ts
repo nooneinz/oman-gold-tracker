@@ -1,5 +1,8 @@
 import { Component, HostListener } from '@angular/core';
-import { I18nService, Lang } from '../../core/i18n.service';
+import { A11yReaderService } from '../../features/accessibility/a11y-reader.service';
+import { A11yUiService } from '../../features/accessibility/a11y-ui.service';
+
+const LONG_PRESS_MS = 650;
 
 @Component({
   selector: 'app-header',
@@ -17,25 +20,35 @@ export class HeaderComponent {
     { href: '#history', key: 'x.nav.history' },
   ];
 
-  constructor(private readonly i18n: I18nService) {}
+  private pressTimer?: ReturnType<typeof setTimeout>;
+  private longPressed = false;
 
-  get lang(): Lang {
-    return this.i18n.current;
-  }
+  constructor(private readonly ui: A11yUiService, private readonly reader: A11yReaderService) {}
 
   toggle(event: Event): void {
     event.stopPropagation();
+    if (this.longPressed) { this.longPressed = false; return; } // the press already did its job
     this.open = !this.open;
   }
 
-  setLang(lang: Lang): void {
-    this.i18n.set(lang);
+  openSettings(): void {
+    this.open = false;
+    this.ui.open('root');
   }
 
-  /** The accessibility widget (assets/a11y/widget.js) listens for this event. */
-  openA11y(): void {
-    this.open = false;
-    window.dispatchEvent(new CustomEvent('a11y-widget:open'));
+  /** Long-press on the coin = reader mode on/off (the phone shortcut). */
+  pressStart(): void {
+    this.longPressed = false;
+    clearTimeout(this.pressTimer);
+    this.pressTimer = setTimeout(() => {
+      this.longPressed = true;
+      this.open = false;
+      this.reader.toggle();
+    }, LONG_PRESS_MS);
+  }
+
+  pressEnd(): void {
+    clearTimeout(this.pressTimer);
   }
 
   @HostListener('document:click')
