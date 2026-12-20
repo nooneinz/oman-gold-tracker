@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldOMR — مقترح الهوية الجديدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4EEE3; --surface:#FBF8F2; --text:#22170F; --muted:#5E4B3B; --line:#DCCFBB;
+    --gold:#B8892F; --gold-text:#8A6420; --gold-bg:#C9A04A; --wine:#7A2E2E; --up:#2F7A4F;
+    --d-bg:#15110D; --d-surface:#1E1914; --d-text:#F1E9DA; --d-muted:#B5A690; --d-gold:#D6AE5C; --d-wine:#C77A74;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+  main{max-width:68rem;margin:auto;padding:2.5rem 1.25rem 4rem}
+  h1{font-size:clamp(1.6rem,1.2rem+1.6vw,2.3rem);line-height:1.35;margin:0 0 .25rem;font-weight:700}
+  h2{font-size:1.25rem;margin:3rem 0 1rem;font-weight:700;display:flex;gap:.6rem;align-items:center}
+  h2::before{content:"";width:.5rem;height:.5rem;background:var(--gold);transform:rotate(45deg)}
+  p.lead{color:var(--muted);max-width:60ch;margin:0}
+  .grid{display:grid;gap:1rem}
+  @media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+  .sw{display:flex;align-items:center;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .sw:last-child{border:0}
+  .chip{width:2.4rem;height:2.4rem;border-radius:8px;border:1px solid rgba(0,0,0,.08);flex:none}
+  .sw b{font-weight:600;min-width:6.5rem}.sw code{font:13px ui-monospace,Consolas,monospace;color:var(--muted)}
+  .sw span{margin-inline-start:auto;font-size:.8rem;color:var(--muted)}
+  .dark{background:var(--d-surface);color:var(--d-text);border-color:#2E261E}
+  .dark .sw{border-color:#2E261E}.dark .sw code,.dark .sw span{color:var(--d-muted)}
+  .logo-row{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:.75rem 0}
+  .logo-row>div{padding:1.4rem 1rem;display:flex;align-items:center;justify-content:center;gap:.75rem}
+  .l-light{background:var(--surface);color:var(--gold)}
+  .l-dark{background:var(--d-bg);color:var(--d-gold)}
+  .mark{width:52px;height:52px}
+  .word{display:flex;flex-direction:column;line-height:1.1}
+  .word .en{font:600 1.35rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.01em;direction:ltr}
+  .word .en small{font-weight:500;font-size:.62em;letter-spacing:.18em;margin-inline-start:.15em;opacity:.85}
+  .word .ar{font:600 .9rem/1.4 'IBM Plex Sans Arabic',sans-serif;opacity:.9}
+  .l-light .word{color:var(--text)} .l-dark .word{color:var(--d-text)}
+  .fav{display:flex;gap:.75rem;align-items:center;font-size:.8rem;color:var(--muted)}
+  .fav i{display:grid;place-items:center;border-radius:7px}
+  .fav .f32{width:32px;height:32px;background:var(--d-bg);color:var(--d-gold)}
+  .fav .f16{width:16px;height:16px;border-radius:4px;background:var(--d-bg);color:var(--d-gold)}
+  .fav .f32s{width:32px;height:32px;background:var(--surface);color:var(--gold);border:1px solid var(--line)}
+  .tag{display:inline-block;font-size:.75rem;padding:.1rem .55rem;border-radius:99px;background:#EADFCB;color:var(--gold-text);font-weight:600}
+  .why{font-size:.92rem;color:var(--muted);margin:.5rem 0 0}
+  .type-demo h3{margin:0;font-size:1.6rem;line-height:1.4}
+  .kufi h3{font-family:'Reem Kufi',sans-serif;font-weight:600}
+  .plex h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
+  .price{font:600 2.6rem/1 'IBM Plex Sans Arabic',sans-serif;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;margin:.5rem 0}
+  .price small{font-size:.4em;font-weight:500;color:var(--muted);letter-spacing:.06em}
+  .chg{color:var(--up);font-weight:600;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+  .ornament{height:10px;margin:1.5rem 0;background:
+    linear-gradient(45deg,transparent 42%,var(--gold) 42% 58%,transparent 58%) 0 0/14px 10px repeat-x;opacity:.45}
+  ol{padding-inline-start:1.2rem}li{margin:.2rem 0}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">مقترح — لم يُنفَّذ بعد</span>
+  <h1>هوية GoldOMR الجديدة: ذهب السوق، لا ذهب القوالب</h1>
+  <p class="lead">مستوحاة من سوق الذهب في مطرح ونزوى: رمل دافئ، بني الخشب القديم، ذهب صادق غير لامع، ولمسة عنابية من أقمشة الأسواق. السعر هو البطل، وكل ما عداه يخدمه.</p>
+
+  <!-- ===================== PALETTE ===================== -->
+  <h2>لوحة الألوان (تباين مفحوص رقمياً)</h2>
+  <div class="grid g2">
+    <div class="card">
+      <strong>الوضع الفاتح — «رمل»</strong> (الافتراضي المقترح)
+      <div class="sw"><i class="chip" style="background:#F4EEE3"></i><b>خلفية رملية</b><code>#F4EEE3</code></div>
+      <div class="sw"><i class="chip" style="background:#FBF8F2"></i><b>سطح البطاقات</b><code>#FBF8F2</code></div>
+      <div class="sw"><i class="chip" style="background:#22170F"></i><b>نص أساسي</b><code>#22170F</code><span>15.2:1</span></div>
+      <div class="sw"><i class="chip" style="background:#5E4B3B"></i><b>نص ثانوي</b><code>#5E4B3B</code><span>7.1:1</span></div>
+      <div class="sw"><i class="chip" style="background:#C9A04A"></i><b>ذهبي (أزرار/زخرفة)</b><code>#C9A04A</code><span>نص داكن فوقه 7.2:1</span></div>
+      <div class="sw"><i class="chip" style="background:#8A6420"></i><b>ذهبي للنصوص</b><code>#8A6420</code><span>5.1:1</span></div>
+      <div class="sw"><i class="chip" style="background:#7A2E2E"></i><b>عنابي (لمسة)</b><code>#7A2E2E</code><span>8.8:1</span></div>
+    </div>
+    <div class="card dark">
+      <strong>الوضع الداكن — «ليل السوق»</strong> (أسود دافئ، ليس #000)
+      <div class="sw"><i class="chip" style="background:#15110D"></i><b>خلفية</b><code>#15110D</code></div>
+      <div class="sw"><i class="chip" style="background:#1E1914"></i><b>سطح</b><code>#1E1914</code></div>
+      <div class="sw"><i class="chip" style="background:#F1E9DA"></i><b>نص أساسي</b><code>#F1E9DA</code><span>15.6:1</span></div>
+      <div class="sw"><i class="chip" style="background:#B5A690"></i><b>نص ثانوي</b><code>#B5A690</code><span>7.3:1</span></div>
+      <div class="sw"><i class="chip" style="background:#D6AE5C"></i><b>ذهبي</b><code>#D6AE5C</code><span>8.4:1</span></div>
+      <div class="sw"><i class="chip" style="background:#C77A74"></i><b>عنابي فاتح</b><code>#C77A74</code><span>5.4:1</span></div>
+    </div>
+  </div>
+  <p class="why">قرار: الفاتح الرملي يصبح الافتراضي لأنه أقرب لضوء السوق نهاراً وأكثر إنسانية من الأسود الكامل؛ الداكن يبقى خياراً بزر. لا تدرجات زرقاء/بنفسجية، لا نيون، لا زجاجيات. الصعود أخضر والهبوط عنابي + سهم + نص (لا اعتماد على اللون وحده).</p>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <!-- ===================== TYPE ===================== -->
+  <h2>الخطوط — خياران</h2>
+  <div class="grid g2">
+    <div class="card type-demo plex">
+      <span class="tag">أ — موصى به</span>
+      <h3>سعر الذهب اليوم في عُمان</h3>
+      <div class="price">45.217 <small>OMR / g</small></div><br>
+      <span class="chg">▲ +0.42%</span>
+      <p class="why">IBM Plex Sans Arabic لكل شيء (الخط الذي فضّلته سابقاً) بأوزان مدروسة، وأرقام جدولية ثابتة العرض للأسعار. هادئ وموثوق ومتسق.</p>
+    </div>
+    <div class="card type-demo kufi">
+      <span class="tag">ب — بشخصية أكبر</span>
+      <h3>سعر الذهب اليوم في عُمان</h3>
+      <div class="price">45.217 <small>OMR / g</small></div><br>
+      <span class="chg">▲ +0.42%</span>
+      <p class="why">Reem Kufi (كوفي أنيق قريب من نقوش المساجد والأبواب العُمانية) للعناوين الكبيرة فقط، وIBM Plex للنص والأرقام.</p>
+    </div>
+  </div>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <!-- ===================== LOGOS ===================== -->
+  <h2>اللوجو — ثلاثة اتجاهات</h2>
+  <div class="grid g3">
+
+    <!-- 1: Goldsmith's scale -->
+    <div class="card">
+      <strong>1 · ميزان الصائغ</strong>
+      <div class="logo-row">
+        <div class="l-light">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 5c-2.6 2.6-2.6 5.6 0 8 2.6-2.4 2.6-5.4 0-8z" fill="currentColor" stroke="none"/>
+            <path d="M32 13v39"/><path d="M23 56h18"/><path d="M27 52h10"/>
+            <path d="M13 21q19-4 38 0"/>
+            <path d="M13 21 8 36M13 21l5 15M51 21l-5 15M51 21l5 15"/>
+            <path d="M6.5 36h13Q13 43.5 6.5 36z" fill="currentColor"/><path d="M44.5 36h13Q51 43.5 44.5 36z" fill="currentColor"/>
+          </svg>
+          <div class="word"><span class="en">Gold<small>OMR</small></span><span class="ar">ذهب عُمان</span></div>
+        </div>
+        <div class="l-dark">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 5c-2.6 2.6-2.6 5.6 0 8 2.6-2.4 2.6-5.4 0-8z" fill="currentColor" stroke="none"/>
+            <path d="M32 13v39"/><path d="M23 56h18"/><path d="M27 52h10"/>
+            <path d="M13 21q19-4 38 0"/>
+            <path d="M13 21 8 36M13 21l5 15M51 21l-5 15M51 21l5 15"/>
+            <path d="M6.5 36h13Q13 43.5 6.5 36z" fill="currentColor"/><path d="M44.5 36h13Q51 43.5 44.5 36z" fill="currentColor"/>
+          </svg>
+          <div class="word"><span class="en">Gold<small>OMR</small></span><span class="ar">ذهب عُمان</span></div>
+        </div>
+      </div>
+      <div class="fav">فافيكون:
+        <i class="f32"><svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12v40M22 56h20M12 22q20-4 40 0M12 22 7 37M12 22l5 15M52 22l-5 15M52 22l5 15"/><path d="M5 37h14Q12 46 5 37zM45 37h14Q52 46 45 37z" fill="currentColor"/></svg></i>
+        <i class="f16"><svg width="13" height="13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M32 12v42M12 22h40M5 38h14M45 38h14"/></svg></i>
+      </div>
+      <p class="why">الميزان أداة الصائغ في كل دكان بالسوق، ورمز للسعر العادل — وهو جوهر الموقع. يُقرأ فوراً، ويعمل صغيراً.</p>
+    </div>
+
+    <!-- 2: Medallion / mithqal -->
+    <div class="card">
+      <strong>2 · المِثقال (خاتم ثماني)</strong>
+      <div class="logo-row">
+        <div class="l-light">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="32" cy="32" r="28.5" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="24" stroke-width="1"/>
+            <rect x="19" y="19" width="26" height="26" stroke-width="2.2"/>
+            <rect x="19" y="19" width="26" height="26" stroke-width="2.2" transform="rotate(45 32 32)"/>
+            <circle cx="32" cy="32" r="4.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="word"><span class="en">Gold<small>OMR</small></span><span class="ar">ذهب عُمان</span></div>
+        </div>
+        <div class="l-dark">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="32" cy="32" r="28.5" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="24" stroke-width="1"/>
+            <rect x="19" y="19" width="26" height="26" stroke-width="2.2"/>
+            <rect x="19" y="19" width="26" height="26" stroke-width="2.2" transform="rotate(45 32 32)"/>
+            <circle cx="32" cy="32" r="4.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="word"><span class="en">Gold<small>OMR</small></span><span class="ar">ذهب عُمان</span></div>
+        </div>
+      </div>
+      <div class="fav">فافيكون:
+        <i class="f32"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><rect x="19" y="19" width="26" height="26"/><rect x="19" y="19" width="26" height="26" transform="rotate(45 32 32)"/></svg></i>
+        <i class="f16"><svg width="14" height="14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7"><rect x="17" y="17" width="30" height="30"/><rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)"/></svg></i>
+      </div>
+      <p class="why">عملة ذهبية يتوسطها النجم الثماني المنتشر في النقوش الخشبية والجصية العُمانية. فخم وكلاسيكي، لكن تفاصيله تضيع قليلاً في 16px.</p>
+    </div>
+
+    <!-- 3: Souq arch -->
+    <div class="card">
+      <strong>3 · قوس السوق</strong>
+      <div class="logo-row">
+        <div class="l-light">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 56V31C15 20 24 13 32 6c8 7 17 14 17 25v25"/>
+            <path d="M9 56h46"/>
+            <path d="M21 52l4-9h14l4 9z" fill="currentColor"/>
+            <path d="M26 43l3-7h6l3 7" />
+          </svg>
+          <div class="word"><span class="en">Gold<small>OMR</small></span><span class="ar">ذهب عُمان</span></div>
+        </div>
+        <div class="l-dark">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 56V31C15 20 24 13 32 6c8 7 17 14 17 25v25"/>
+            <path d="M9 56h46"/>
+            <path d="M21 52l4-9h14l4 9z" fill="currentColor"/>
+            <path d="M26 43l3-7h6l3 7" />
+          </svg>
+          <div class="word"><span class="en">Gold<small>OMR</small></span><span class="ar">ذهب عُمان</span></div>
+        </div>
+      </div>
+      <div class="fav">فافيكون:
+        <i class="f32"><svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 58V31C14 20 24 12 32 5c8 7 18 15 18 26v27"/><path d="M21 53l4-10h14l4 10z" fill="currentColor"/></svg></i>
+        <i class="f16"><svg width="13" height="13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"><path d="M14 60V32C14 20 24 12 32 5c8 7 18 15 18 27v28"/><path d="M22 54l4-10h12l4 10z" fill="currentColor"/></svg></i>
+      </div>
+      <p class="why">القوس المدبّب لمداخل الأسواق والحصون (نزوى، مطرح) وبداخله سبائك ذهب. يحكي «سوق الذهب العُماني» مباشرة، ويبقى واضحاً كفافيكون.</p>
+    </div>
+  </div>
+
+  <p class="why">ملاحظة: تجنّبت الخنجر عمداً لأنه جزء من الشعار الوطني الرسمي لسلطنة عُمان، واستخدامه قد يوحي بجهة حكومية. النص في اللوجو النهائي سيُحوَّل إلى مسارات SVG لا يعتمد على خط محمّل.</p>
+</main>
+</body>
+</html>

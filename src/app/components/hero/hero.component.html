@@ -1,6 +1,9 @@
 <section id="top" class="hero relative isolate flex min-h-[34rem] items-center overflow-hidden md:min-h-[100svh]" aria-labelledby="hero-title">
   <div class="hero-liquid pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="hero-shade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="gold-streaks pointer-events-none" aria-hidden="true"></div>
+  <!-- fade into the black page -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--page)] to-transparent" aria-hidden="true"></div>
 
   <div class="relative z-10 mx-auto w-full max-w-[75rem] px-5 pb-16 pt-28 sm:px-8" dir="ltr">
     <div class="animate-fade-up hero-copy ml-auto max-w-[34rem] text-right" dir="rtl">
@@ -11,9 +14,8 @@
         تابع أسعار الذهب في سلطنة عُمان، واحسب قيمة ذهبك بسهولة، مع بيانات دقيقة وتحديثات مستمرة.
       </p>
       <div class="mt-9 flex flex-wrap gap-3">
-        <a href="#prices" class="rounded-xl px-7 py-3 text-[0.9rem] font-semibold text-[#2A1C0E] shadow-lg transition hover:brightness-110"
-          style="background: linear-gradient(135deg, #F3D9A4, #D4A262)">استكشف الأسعار</a>
-        <a href="#calculator" class="rounded-xl border border-white/35 px-7 py-3 text-[0.9rem] font-semibold text-white backdrop-blur-sm transition hover:border-[#E8C48A] hover:text-[#E8C48A]">احسب قيمة ذهبك</a>
+        <a href="#prices" class="btn-gold rounded-full px-8 py-3 text-[0.95rem] font-semibold">استكشف الأسعار</a>
+        <a href="#calculator" class="btn-ghost rounded-full px-8 py-3 text-[0.95rem] font-semibold backdrop-blur-sm">احسب قيمة ذهبك</a>
       </div>
       <p class="mt-9 flex items-center gap-2 text-[0.78rem] text-white/70">
         <span class="h-1.5 w-1.5 rounded-full bg-[#E8C48A]" aria-hidden="true"></span>
@@ -25,4 +27,37 @@
   <a href="#prices" class="absolute bottom-6 left-1/2 hidden h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-white/30 text-white/80 transition hover:text-[#E8C48A] md:flex" aria-label="انتقل إلى الأسعار">
     <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
   </a>
+</section>
+
+<!-- benefits strip: three outlined-icon columns separated by thin gold rules -->
+<section class="relative isolate overflow-hidden" aria-labelledby="benefits-title">
+  <div class="gold-photo pointer-events-none absolute inset-x-0 bottom-0 top-1/3 -z-10 opacity-40" aria-hidden="true"></div>
+  <div class="mx-auto max-w-[75rem] px-5 pb-20 pt-14 text-center sm:px-8">
+    <h2 id="benefits-title" class="text-ink">أدوات واضحة لكل قرار شراء أو بيع</h2>
+    <span class="gold-rule mx-auto mt-4" aria-hidden="true"></span>
+
+    <div class="benefit-grid mt-10 text-right" dir="rtl">
+      <div class="benefit flex items-start gap-4">
+        <svg viewBox="0 0 24 24" class="mt-1 h-7 w-7 shrink-0 text-gold-strong" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        <div>
+          <p class="text-[1.05rem] font-semibold text-ink">أسعار محدّثة باستمرار</p>
+          <p class="mt-1 text-[0.9rem] leading-7 text-muted">سعر الجرام لكل عيار بالريال العُماني، مع التغير اليومي.</p>
+        </div>
+      </div>
+      <div class="benefit flex items-start gap-4">
+        <svg viewBox="0 0 24 24" class="mt-1 h-7 w-7 shrink-0 text-gold-strong" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2" /></svg>
+        <div>
+          <p class="text-[1.05rem] font-semibold text-ink">حاسبة فورية</p>
+          <p class="mt-1 text-[0.9rem] leading-7 text-muted">من الوزن إلى القيمة أو من المبلغ إلى الوزن، بالجرام أو الأونصة.</p>
+        </div>
+      </div>
+      <div class="benefit flex items-start gap-4">
+        <svg viewBox="0 0 24 24" class="mt-1 h-7 w-7 shrink-0 text-gold-strong" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7" /></svg>
+        <div>
+          <p class="text-[1.05rem] font-semibold text-ink">سجل 30 يومًا</p>
+          <p class="mt-1 text-[0.9rem] leading-7 text-muted">تابع الاتجاه على الرسم البياني وقارن الأسعار عبر الأيام.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>

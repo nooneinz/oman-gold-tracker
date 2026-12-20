@@ -1,5 +1,6 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist/oman-gold-tracker",
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+  "functions": { "api/**/*.js": { "maxDuration": 10 } },
+  "rewrites": [{ "source": "/((?!assets/|api/).*)", "destination": "/index.html" }]
 }

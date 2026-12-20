@@ -9,7 +9,7 @@ interface HistoryRow {
   changePercent: number;
 }
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 7;
 
 @Component({
   selector: 'app-history-table',

@@ -49,6 +49,6 @@ export class ThemeService {
     // The platform's visual identity is dark-first (black + gold), so new
     // visitors land on dark mode regardless of OS preference; light stays
     // available as an explicit opt-in via the toggle.
-    return 'light';
+    return 'dark';
   }
 }

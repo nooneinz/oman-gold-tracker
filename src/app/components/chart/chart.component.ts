@@ -126,7 +126,8 @@ export class ChartComponent implements OnInit {
     return this.karats.find(k => k.key === this.selectedKarat)?.label ?? '';
   }
 
-  onMove(event: MouseEvent): void {
+  /** Pointer events cover mouse, touch and pen; touch-action: pan-y keeps vertical page scroll working. */
+  onMove(event: PointerEvent): void {
     const rect = (event.currentTarget as SVGSVGElement).getBoundingClientRect();
     const count = this.points.length;
     if (!rect.width || !count) {
@@ -136,7 +137,11 @@ export class ChartComponent implements OnInit {
     this.hoverIndex = Math.min(count - 1, Math.max(0, Math.round(ratio * (count - 1))));
   }
 
-  onLeave(): void {
+  onLeave(event?: PointerEvent): void {
+    // On touch the finger lifting fires "leave"; keep the reading visible until the next touch.
+    if (event?.pointerType === 'touch') {
+      return;
+    }
     this.hoverIndex = null;
   }
 

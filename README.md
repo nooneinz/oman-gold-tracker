@@ -1,11 +1,19 @@
 # GoldOMR — متتبع أسعار الذهب في عُمان
 
+**الموقع المنشور:** https://oman-gold-tracker.vercel.app
+**الكود:** https://github.com/nooneinz/oman-gold-tracker
+
+![الواجهة الرئيسية](docs/screenshots/hero.jpg)
+
 مشروع من جزأين يعملان معًا:
 
 | الجزء | التقنية | المجلد | المنفذ |
 | --- | --- | --- | --- |
 | **Gold Price API** | ASP.NET Core Web API (.NET 10) + Swagger | [`GoldPriceApi/`](GoldPriceApi) | `http://localhost:5000` |
 | **واجهة المستخدم** | Angular 16 + Tailwind CSS | [`src/`](src) | `http://localhost:4200` |
+| **الـ API على Vercel** | Vercel Serverless Functions (Node.js) | [`api/`](api) | `https://oman-gold-tracker.vercel.app/api/goldprices` |
+
+> محليًا تعمل الواجهة مع ASP.NET Core API. في النسخة المنشورة على Vercel لا يوجد خادم .NET، لذلك أعدنا كتابة نفس المسارات ونفس منطق التحويل في دوال Vercel داخل مجلد `api/`، والواجهة تطلب `/api/goldprices` من نفس النطاق.
 
 كل الأسعار المعروضة في الواجهة تأتي من الـ API عبر `HttpClient`، ولا توجد أي أرقام أسعار ثابتة داخل كود Angular. يجلب الخادم سعر أونصة الذهب بالدولار من `https://api.gold-api.com/price/XAU`، ويحوّله إلى الريال العُماني للجرام، مع تخزين النتيجة مؤقتًا لخمس دقائق وأسعار احتياطية عند تعذّر الاتصال بالمزوّد.
 
@@ -107,6 +115,14 @@ curl -i http://localhost:5000/api/goldprices/99     # 404
 2. افتح المسار المطلوب واضغط **Try it out**.
 3. أدخل قيمة `karat` (مثل `22`) واضغط **Execute** لترى الرد ورمز الحالة.
 
+### تجربة النسخة المنشورة
+
+```bash
+curl https://oman-gold-tracker.vercel.app/api/goldprices
+curl https://oman-gold-tracker.vercel.app/api/goldprices/22
+curl https://oman-gold-tracker.vercel.app/api/goldprices/history
+```
+
 ---
 
 ## 4. هيكل المشروع
@@ -124,6 +140,9 @@ oman-gold-tracker/
 │   │   └── GoldApiPriceProvider.cs  ← جلب سعر أونصة الذهب من Gold API
 │   ├── Program.cs                   ← الإعداد: Controllers, Swagger, CORS, DI
 │   └── GoldPriceApi.csproj
+├── api/                             ← دوال Vercel (نفس الـ Endpoints في النسخة المنشورة)
+│   ├── _lib/gold.js                 ← جلب السعر والتحويل والأسعار الاحتياطية
+│   └── goldprices/                  ← index.js و [karat].js و history.js
 ├── src/                             ← مشروع Angular
 │   ├── app/
 │   │   ├── services/gold-data.service.ts   ← الاتصال بالـ API عبر HttpClient
@@ -133,8 +152,11 @@ oman-gold-tracker/
 │   │   │   └── footer/ logo/ bottom-nav/
 │   │   └── core/theme.service.ts           ← الوضع الفاتح/الداكن
 │   ├── assets/images/               ← الصور المحلية (ذهب سائل + سبائك الذهب)
+│   ├── assets/brand/                ← شعار المثقال وأيقونات المتصفح
 │   └── styles.css                   ← متغيرات الألوان والخطوط
 ├── docs/screenshots/                ← لقطات الشاشة المستخدمة في هذا الملف
+├── docs/redesign/                   ← مقترح الهوية واتجاهات الشعار
+├── vercel.json                      ← إعداد البناء والنشر على Vercel
 ├── tailwind.config.js
 └── README.md
 ```
@@ -151,7 +173,7 @@ oman-gold-tracker/
 
 ## 5. أقسام الواجهة (Angular) — ماذا يفعل كل قسم؟
 
-تصميم عربي RTL بهوية ذهبية دافئة، بوضعين: **فاتح** و**داكن**. الصفحة واحدة (Single Page) تتكون من الأقسام التالية من الأعلى إلى الأسفل، وكل قسم مكوّن (Component) مستقل داخل `src/app/components/`.
+تصميم عربي RTL بهوية أسود وذهبي فاخرة، بوضعين: **داكن** (الافتراضي) و**فاتح**. الصفحة واحدة (Single Page) تتكون من الأقسام التالية من الأعلى إلى الأسفل، وكل قسم مكوّن (Component) مستقل داخل `src/app/components/`.
 
 | # | القسم | المكوّن | يطلب من الـ API |
 | --- | --- | --- | --- |
@@ -166,14 +188,13 @@ oman-gold-tracker/
 
 ### 5.1 الهيدر — `header/`
 شريط علوي شفاف يظهر فوق صورة الهيرو.
-- **الشعار** (`logo/`): سبيكة ذهب داخل حلقة مع اسم GoldOMR، وهو مكوّن قابل لإعادة الاستخدام (يُستخدم أيضًا في الفوتر).
+- **الشعار** (`logo/`): «المثقال»، عملة ذهبية بداخلها نجمة ثمانية، مع اسم Gold OMR و«ذهب عُمان». مكوّن SVG قابل لإعادة الاستخدام (في الهيدر والفوتر)، ونفس الرمز مستخدم أيقونةً للمتصفح (`assets/brand/`).
 - **روابط التنقل**: الرئيسية، أسعار الذهب، حاسبة الذهب، حركة الأسعار، سجل الأسعار. كل رابط ينقلك بسلاسة إلى القسم المقابل (روابط `#id`).
-- **زر الوضع الفاتح/الداكن**: يبدّل مظهر الصفحة كاملة ويحفظ اختيارك في المتصفح (`localStorage`، المفتاح `gold-theme`) فيبقى عند إعادة فتح الصفحة. الوضع الافتراضي فاتح. المنطق في `core/theme.service.ts`.
+- **زر الوضع الفاتح/الداكن**: يبدّل مظهر الصفحة كاملة ويحفظ اختيارك في المتصفح (`localStorage`، المفتاح `gold-theme`) فيبقى عند إعادة فتح الصفحة. الوضع الافتراضي داكن. المنطق في `core/theme.service.ts`.
 - يُخفى شريط الروابط على الجوال، ويحل محله شريط التنقل السفلي.
 
 ### 5.2 الهيرو — `hero/`
 
-![الهيرو](docs/screenshots/hero-light.png)
 أول ما يراه الزائر: خلفية ذهب سائل بعرض الشاشة كاملة وارتفاعها.
 - عنوان «قيمة الذهب، بوضوح.» مع الشعار الإنجليزي Gold Value, Made Clear.
 - زر **استكشف الأسعار** ينقل إلى قسم الأسعار، وزر **احسب قيمة ذهبك** ينقل إلى الحاسبة.
@@ -182,7 +203,7 @@ oman-gold-tracker/
 
 ### 5.3 أسعار الذهب اليوم — `price-cards/` و`price-card/`
 
-![أسعار الذهب اليوم](docs/screenshots/prices.png)
+![أسعار الذهب اليوم والحاسبة](docs/screenshots/prices-calculator.jpg)
 أربع بطاقات، واحدة لكل عيار (18 و21 و22 و24) بترتيب تصاعدي.
 - تعرض **سعر الجرام بالريال العُماني** المأخوذ من `GET /api/goldprices`.
 - تعرض **نسبة التغير اليومي**: تُحسب بمقارنة السعر الحالي بسعر اليوم السابق من `GET /api/goldprices/history`. سهم أخضر للأعلى وأحمر للأدنى.
@@ -192,16 +213,15 @@ oman-gold-tracker/
 
 ### 5.4 حاسبة الذهب — `calculator/`
 
-![حاسبة الذهب](docs/screenshots/calculator.png)
 يتكون من بطاقتين: بطاقة ترويجية «احسب قيمة ذهبك» (زرها **ابدأ الحساب** ينقل المؤشر إلى حقل الإدخال)، وبطاقة الحاسبة نفسها.
 - **عيار الذهب**: 18 / 21 / 22 / 24، ويُستخدم سعر العيار المختار من الـ API.
 - **نوع الحساب**: «وزن ← قيمة» (تُدخل الوزن فتحصل على القيمة بالريال)، أو «مبلغ ← وزن» (تُدخل المبلغ فتحصل على الوزن).
 - **الوحدة**: جرام أو أونصة (الأونصة = 31.1034768 جرام).
-- النتيجة **تُحسب فورًا أثناء الكتابة** بدون زر، وتظهر `OMR 0.000` حتى تُدخل قيمة صحيحة.
+- النتيجة **تُحسب فورًا أثناء الكتابة** بدون زر. القيمة الابتدائية 10 جرام حتى لا تظهر النتيجة فارغة.
 
 ### 5.5 حركة أسعار الذهب — `chart/`
 
-![حركة أسعار الذهب](docs/screenshots/chart.png)
+![حركة أسعار الذهب](docs/screenshots/chart.jpg)
 رسم بياني مساحي (SVG مرسوم يدويًا بدون مكتبات) لحركة سعر عيار واحد.
 - **الفترة الزمنية**: آخر 7 أو 14 أو 30 يومًا.
 - **العيار**: يمكن تغييره من القائمة.
@@ -210,7 +230,7 @@ oman-gold-tracker/
 
 ### 5.6 سجل الأسعار — `history-table/`
 
-![سجل الأسعار](docs/screenshots/history.png)
+![سجل الأسعار](docs/screenshots/history.jpg)
 جدول يعرض الأسعار اليومية السابقة.
 - أعمدة: **التاريخ** والعيار وسعر الجرام والتغير اليومي (ملوّن بالأخضر أو الأحمر).
 - **فلترة** بالعيار والفترة (7 / 14 / 30 يومًا).
@@ -223,16 +243,8 @@ oman-gold-tracker/
 
 ### 5.8 شريط التنقل السفلي — `bottom-nav/`
 
-![عرض الجوال (الوضع الداكن)](docs/screenshots/mobile-dark.png)
+![عرض الجوال](docs/screenshots/mobile.jpg)
 يظهر **على الجوال فقط** ثابتًا أسفل الشاشة بأربعة روابط: الرئيسية، الحاسبة، الأسعار، السجل.
-
-### الوضع الداكن
-
-نفس الأقسام بألوان داكنة:
-
-![الأسعار - داكن](docs/screenshots/prices-dark.png)
-
-![السجل - داكن](docs/screenshots/history-dark.png)
 
 ### 5.9 الخدمات المشتركة
 | الملف | وظيفته |
@@ -250,8 +262,17 @@ oman-gold-tracker/
 ```powershell
 dotnet build .\GoldPriceApi\GoldPriceApi.csproj     # بناء الـ API
 npm run build                                       # بناء Angular (الناتج في dist/)
-npm test -- --watch=false --browsers=ChromeHeadless # اختبارات Angular (19 اختبارًا)
+npm test -- --watch=false --browsers=ChromeHeadless # اختبارات Angular (20 اختبارًا)
 ```
+
+### النشر على Vercel
+
+```powershell
+npm i -g vercel
+vercel deploy --prod
+```
+
+يقرأ Vercel الملف `vercel.json`: يبني Angular بالأمر `npm run build`، وينشر مجلد `dist/oman-gold-tracker`، ويشغّل ملفات `api/` كدوال Serverless.
 
 ## 7. قائمة التحقق من متطلبات التسليم
 
@@ -264,6 +285,7 @@ npm test -- --watch=false --browsers=ChromeHeadless # اختبارات Angular (
 - [x] كود منظَّم في مجلدات (Controllers / Models / Services) وبرمجة كائنية (OOP)
 - [x] **ربط Angular بالـ API** — كل الأسعار تُجلب من الـ API
 - [x] README يشرح التشغيل والـ Endpoints
+- [x] نشر الموقع على Vercel مع API يعمل: https://oman-gold-tracker.vercel.app
 
 ---
 
@@ -274,6 +296,7 @@ npm test -- --watch=false --browsers=ChromeHeadless # اختبارات Angular (
 كل الصور محفوظة محليًا في `src/assets/images/` ولا تُحمَّل من الإنترنت أثناء التشغيل. مصدرها مواقع الصور المجانية (Unsplash وPexels) وتُستخدم وفق رخصها المجانية:
 - `gold-swirl.jpg` و`gold-molten.jpg`: Unsplash (ذهب سائل ومصهور)
 - `gold-ripples.jpg` و`gold-bars.jpg`: Pexels (تموجات ذهبية وسبائك ذهب)
+- شعار المثقال وأيقونات `assets/brand/` وصورة معاينة الرابط `og-image.jpg`: من تصميم المشروع
 
 ## إمكانية الوصول · Accessibility
 

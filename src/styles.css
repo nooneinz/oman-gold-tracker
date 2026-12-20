@@ -7,8 +7,8 @@
   --card: #FBF7F2;
   --field: #FCF8F3;
   --ink: #1D1D1B;
-  --muted: #9A8A7A;
-  --line: rgba(190, 160, 120, 0.22);
+  --muted: #6F5F4E;
+  --line: rgba(160, 125, 70, 0.28);
   --gold: #C79A5E;
   --gold-strong: #A9763A;
   --btn: #D1A574;
@@ -21,24 +21,27 @@
   --down: #C2543F;
 }
 
+/* Black + gold (Aureon-style): true-black page, warm gold hairlines, soft gold glow */
 .dark {
-  --page: #0E0F0E;
-  --card: #131514;
-  --field: #181A19;
-  --ink: #F4EDE4;
-  --muted: #8E867A;
-  --line: rgba(255, 255, 255, 0.07);
-  --gold: #C99A5B;
-  --gold-strong: #D9AE6E;
-  --btn: #B58E62;
-  --hero-edge: 15, 15, 14;
-  --hero-bg: #0F0F0E;
-  --card-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.8);
-  --promo-bg: #14110D;
-  --quote-bg: #17130F;
-  --up: #52B788;
-  --down: #E07A62;
+  --page: #050505;
+  --card: #0C0B09;
+  --field: #11100D;
+  --ink: #F6F0E2;
+  --muted: #A79D8A;
+  --line: rgba(222, 184, 105, 0.17);
+  --gold: #D6B266;
+  --gold-strong: #EBCF8A;
+  --btn: #D6B266;
+  --hero-edge: 5, 5, 5;
+  --hero-bg: #050505;
+  --card-shadow: 0 0 0 1px rgba(222, 184, 105, 0.05), 0 22px 48px -26px rgba(0, 0, 0, 0.95), 0 0 42px -22px rgba(214, 178, 102, 0.35);
+  --promo-bg: #0C0A07;
+  --quote-bg: #0C0A07;
+  --up: #58C08F;
+  --down: #EE8467;
+  --gold-grad: linear-gradient(135deg, #F6E3B0 0%, #D9B467 48%, #A97A34 100%);
 }
+:root { --gold-grad: linear-gradient(135deg, #F3D9A4, #D4A262); }
 
 html {
   scroll-behavior: smooth;
@@ -170,3 +173,111 @@ a11y-widget-host { --a11y-offset-bottom: 84px; }
   .st-ready .st-w, .st-ready .st-c { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
 }
 html[data-a11y-calm] .st-ready .st-w, html[data-a11y-calm] .st-ready .st-c { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+
+/* ---------- mobile sizing: readable text and comfortable tap targets ---------- */
+@media (max-width: 767px) {
+  /* nothing below 12px; 16px inputs stop iOS from zooming on focus */
+  body .text-\[0\.5625rem\],
+  body .text-\[0\.625rem\] { font-size: 0.75rem; }
+  body .text-\[0\.6875rem\] { font-size: 0.8125rem; }
+  body .text-\[0\.75rem\] { font-size: 0.875rem; }
+  /* utilities written with Tailwind's "!" (important) prefix */
+  body .\!text-\[0\.6875rem\],
+  body select.field.\!text-\[0\.6875rem\] { font-size: 1rem !important; }
+  body .\!py-1\.5 { padding-block: 0.5rem !important; }
+  body .field,
+  body select.field,
+  body input.field { font-size: 1rem; min-height: 2.75rem; }
+
+  /* 44px minimum touch targets */
+  body button,
+  body select,
+  body [role="tab"] { min-height: 2.75rem; }
+  body table button { min-height: 2.5rem; }
+  body a[href^="#"].flex { min-height: 2.75rem; }
+
+  /* table: allow comfortable padding without forcing sideways scroll */
+  body table { min-width: 0 !important; }
+  body table th, body table td { padding-inline: 0.5rem; }
+
+  /* keep content clear of the fixed bottom nav and the safe area */
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---------- luxury layer: serif display type, gold hairlines, glow ---------- */
+h1, h2 {
+  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; /* one family across the site */
+  font-weight: 600;
+  letter-spacing: 0; /* never track Arabic */
+}
+main h2, main h2[class*="text-["] { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); line-height: 1.5; }
+.hero h1 { font-weight: 600; line-height: 1.3; }
+
+/* thin gold rule that fades out, used under headings */
+.gold-rule {
+  display: block; height: 1px; width: 5rem;
+  background: linear-gradient(to left, var(--gold-strong), transparent);
+}
+.dark .soft-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 38%), var(--card);
+  border-color: var(--line);
+}
+.dark .soft-card:hover { border-color: rgba(222, 184, 105, 0.34); }
+.soft-card { transition: border-color .35s ease, box-shadow .35s ease; }
+
+/* soft golden light behind the price cards and calculator */
+.dark main { position: relative; }
+.dark main::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(60rem 28rem at 85% 34rem, rgba(214, 178, 102, 0.09), transparent 70%),
+    radial-gradient(50rem 26rem at 10% 90rem, rgba(214, 178, 102, 0.06), transparent 70%);
+}
+.dark main > * { position: relative; z-index: 1; }
+
+/* diagonal gold streaks on the hero edge */
+.gold-streaks {
+  position: absolute; inset-block: 0; inset-inline-start: 0; width: min(9rem, 16vw);
+  background: repeating-linear-gradient(115deg,
+    transparent 0 14px, rgba(232, 196, 120, 0.0) 14px 15px,
+    rgba(232, 196, 120, 0.55) 15px 16px, transparent 16px 34px,
+    rgba(232, 196, 120, 0.25) 34px 35px, transparent 35px 70px);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+  mask-image: linear-gradient(to right, #000, transparent);
+  opacity: .55;
+}
+
+/* primary gold button + hairline button */
+.btn-gold {
+  background: var(--gold-grad); color: #1A1206;
+  box-shadow: 0 10px 30px -12px rgba(214, 178, 102, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: filter .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.btn-gold:hover { filter: brightness(1.08); box-shadow: 0 14px 38px -10px rgba(214, 178, 102, 0.85), inset 0 1px 0 rgba(255,255,255,.5); }
+.btn-gold:active { transform: translateY(1px); }
+.btn-ghost { border: 1px solid rgba(232, 196, 120, 0.45); color: #F6E3B0; transition: background .25s ease, border-color .25s ease; }
+.btn-ghost:hover { background: rgba(232, 196, 120, 0.1); border-color: #EBCF8A; }
+
+/* three-column benefits strip with thin vertical dividers */
+.benefit-grid { display: grid; grid-template-columns: 1fr; }
+.benefit { padding: 1.5rem 1.25rem; }
+.benefit + .benefit { border-top: 1px solid var(--line); }
+@media (min-width: 768px) {
+  .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+  .benefit { padding: 0.5rem 2rem; }
+  .benefit + .benefit { border-top: 0; border-inline-start: 1px solid var(--line); }
+}
+.gold-photo { display: none; }
+.dark .gold-photo {
+  display: block;
+  background: linear-gradient(to bottom, var(--page) 0%, transparent 38%), url('assets/images/gold-ripples.jpg') center / cover no-repeat;
+}
+@media (prefers-reduced-motion: reduce) { .soft-card, .btn-gold, .btn-ghost { transition: none; } }
+
+/* keep the coin thumbnails inside the black + gold palette (the photo has a blue cast) */
+.soft-card img[src*="gold-bars"] { filter: sepia(.6) saturate(1.25) brightness(.95); box-shadow: 0 0 0 1px rgba(222,184,105,.45), 0 0 22px -6px rgba(214,178,102,.55); }
+.dark .promo-liquid {
+  background:
+    linear-gradient(to right, rgba(5, 5, 5, .45), rgba(5, 5, 5, .93) 62%),
+    url('assets/images/gold-molten.jpg') center / cover no-repeat;
+}

@@ -412,6 +412,21 @@
     .mask-top,.mask-bottom{position:fixed;inset-inline:0;background:rgba(0,0,0,.72);pointer-events:none;z-index:2147483645}
     .mask-top{top:0}.mask-bottom{bottom:0}
 
+    /* keep everything inside the panel: grid/flex children may shrink, long labels wrap */
+    .panel{overflow-x:hidden}
+    .body{grid-template-columns:minmax(0,1fr)}
+    section,.grid2>*,.row>*,.mini>*,.stepper>.meter{min-width:0}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mini{grid-template-columns:minmax(0,1fr) auto}
+    .chip{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+    .chip>*:not(.sw){min-width:0}
+    .sw-row{min-width:0}
+    .stepper{min-width:0;flex-wrap:nowrap}
+    .rnd{max-width:100%}
+    .dots{min-width:0}
+    header h2{min-width:0;overflow-wrap:anywhere}
+    header{flex-wrap:nowrap}
+    header button{flex:none}
     @media (max-width:520px){.panel{inset-inline:12px;width:auto;border-radius:22px 22px 18px 18px}.fab{inset-inline-end:12px}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
     :host([data-calm]) *,:host([data-calm]) *::before,:host([data-calm]) *::after{animation:none!important;transition:none!important}

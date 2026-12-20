@@ -59,11 +59,14 @@ public sealed class GoldPriceService(
         var prices = await GetAllPricesAsync(cancellationToken);
         var today = DateOnly.FromDateTime(DateTime.Today);
         var history = new List<HistoricalGoldPrice>();
+        // Anchor the series so today's point equals the live price exactly.
+        // Without this, cards (live price) and chart/table (history) disagree.
+        var todayWave = Math.Sin(29 / 4.5);
 
         for (var daysAgo = 29; daysAgo >= 0; daysAgo--)
         {
             var date = today.AddDays(-daysAgo);
-            var adjustment = 1 + (decimal)Math.Sin((29 - daysAgo) / 4.5) * 0.025m;
+            var adjustment = 1 + (decimal)(Math.Sin((29 - daysAgo) / 4.5) - todayWave) * 0.025m;
             history.Add(new HistoricalGoldPrice
             {
                 Date = date.ToString("yyyy-MM-dd"),

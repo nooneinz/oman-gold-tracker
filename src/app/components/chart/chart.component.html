@@ -30,8 +30,10 @@
           <span *ngFor="let l of yLabels">{{ l | number:'1.1-1' }}</span>
         </div>
         <div class="relative flex-1">
-          <svg [attr.viewBox]="'0 0 ' + viewWidth + ' ' + viewHeight" preserveAspectRatio="none" class="h-[13rem] w-full cursor-crosshair"
-            role="img" [attr.aria-label]="'حركة سعر ' + karatLabel" (mousemove)="onMove($event)" (mouseleave)="onLeave()">
+          <svg [attr.viewBox]="'0 0 ' + viewWidth + ' ' + viewHeight" preserveAspectRatio="none" class="h-[13rem] w-full cursor-crosshair [touch-action:pan-y]"
+            role="img" [attr.aria-label]="'حركة سعر ' + karatLabel"
+            (pointerdown)="onMove($event)" (pointermove)="onMove($event)"
+            (pointerleave)="onLeave($event)" (pointercancel)="onLeave($event)">
             <defs>
               <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="var(--gold)" stop-opacity=".38" />

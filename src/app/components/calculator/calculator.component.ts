@@ -17,7 +17,7 @@ export class CalculatorComponent implements OnInit {
   selectedKarat = '24';
   mode: CalcMode = 'weight';
   unit: WeightUnit = 'g';
-  value: number | null = null;
+  value: number | null = 10; // sensible default so the result is never an empty 0.000
 
   constructor(private readonly goldService: GoldDataService) {}
 

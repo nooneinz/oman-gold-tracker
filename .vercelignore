@@ -1,0 +1,7 @@
+GoldPriceApi
+docs
+postman
+.postman
+.vscode
+node_modules
+dist

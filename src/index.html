@@ -5,18 +5,42 @@
   <title>GoldOMR | قيمة الذهب، بوضوح</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://localhost:5001 ws://localhost:4200; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#FAF5F0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://localhost:5001 ws://localhost:4200; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark light">
   <meta name="description" content="منصة متابعة أسعار الذهب في سلطنة عُمان، احسب قيمة الذهب، استكشف الاتجاهات، وفعّل تنبيهات الأسعار.">
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="canonical" href="https://oman-gold-tracker.vercel.app/">
+
+  <!-- Link preview (WhatsApp, Teams, Telegram, X, LinkedIn…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GoldOMR">
+  <meta property="og:locale" content="ar_OM">
+  <meta property="og:url" content="https://oman-gold-tracker.vercel.app/">
+  <meta property="og:title" content="GoldOMR | قيمة الذهب، بوضوح">
+  <meta property="og:description" content="أسعار الذهب في سلطنة عُمان بالريال العُماني لعيارات 18 و21 و22 و24، مع حاسبة وسجل أسعار.">
+  <meta property="og:image" content="https://oman-gold-tracker.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GoldOMR: قيمة الذهب، بوضوح">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GoldOMR | قيمة الذهب، بوضوح">
+  <meta name="twitter:description" content="أسعار الذهب في سلطنة عُمان بالريال العُماني، مع حاسبة وسجل أسعار.">
+  <meta name="twitter:image" content="https://oman-gold-tracker.vercel.app/assets/og-image.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Paint the dark theme before Angular boots, so there is no white flash -->
+  <script src="assets/theme-init.js"></script>
 </head>
 <body>
   <app-root></app-root>
   <!-- Accessibility widget: voice reader, text size, contrast, colour-blind filters, smart profiles -->
   <script src="assets/a11y/config.js"></script>
-  <script src="assets/a11y/widget.js" defer></script>
+  <script src="assets/a11y/widget.js?v=2" defer></script>
 </body>
 </html>

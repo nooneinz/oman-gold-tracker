@@ -43,7 +43,14 @@ describe('CalculatorComponent', () => {
     expect(component.result).toBe(2);
   });
 
-  it('returns null until a valid value is entered', () => {
+  it('starts with 10 g so the result is never an empty 0.000', () => {
+    expect(component.value).toBe(10);
+  });
+
+  it('returns null when the value is empty or not positive', () => {
+    component.value = null;
+    expect(component.result).toBeNull();
+    component.value = 0;
     expect(component.result).toBeNull();
   });
 });
